@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796413574689,
+      "tag": "0000_painel_noivos_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796413659204,
+      "tag": "0001_painel_noivos_guards",
+      "breakpoints": true
+    }
+  ]
+}
