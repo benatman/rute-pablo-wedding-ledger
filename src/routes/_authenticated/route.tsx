@@ -18,7 +18,7 @@ const NAV = [
 ] as const;
 
 const WORKSPACE = [
-  { label: "Confirmação de presença", detail: "Acompanhamento RSVP", icon: CheckCircle2 },
+  { to: "/confirmacoes", label: "Confirmação de presença", detail: "Acompanhamento RSVP", icon: CheckCircle2 },
   { label: "Mesas e setores", detail: "Organização dos lugares", icon: LayoutDashboard },
   { label: "Lista de presentes", detail: "Presentes e contribuições", icon: Gift },
   { label: "Financeiro", detail: "Recebimentos e pagamentos", icon: Wallet },
