@@ -59,22 +59,17 @@ function PanelLayout() {
 
   return <div className="min-h-screen bg-background">
     <aside className="fixed inset-y-0 left-0 z-30 hidden h-screen w-[258px] flex-col overflow-hidden border-r border-sidebar-border bg-sidebar/90 px-5 py-6 backdrop-blur-xl lg:flex">
-      <Link to="/dashboard" className="mb-10 flex items-center gap-3 px-2">
+      <Link to="/dashboard" className="mb-7 flex shrink-0 items-center gap-3 px-2">
         <span className="grid size-14 shrink-0 place-items-center rounded-full border border-gold/40 bg-white/80 p-1 shadow-sm"><img src="/brand/rp-monogram.svg" alt="Monograma Rute e Pablo" className="h-full w-full object-contain" /></span>
         <span><span className="block font-serif text-xl leading-none text-foreground">Rute & Pablo</span><span className="mt-1 block text-[9px] font-bold uppercase tracking-[.24em] text-gold-foreground">Wedding command</span></span>
       </Link>
-      <div className="mb-3 px-3 text-[9px] font-bold uppercase tracking-[.24em] text-muted-foreground">Workspace</div>
-      <nav aria-label="Navegação principal" className="min-h-0 flex-1 grid content-start gap-1 overflow-y-auto overscroll-contain pr-1 pb-4 [scrollbar-width:thin]">
+      <div className="mb-3 shrink-0 px-3 text-[9px] font-bold uppercase tracking-[.24em] text-muted-foreground">Workspace</div>
+      <nav aria-label="Navegação principal" className="min-h-0 min-w-0 flex-1 grid content-start gap-1 overflow-x-hidden overflow-y-auto overscroll-contain pr-2 pb-4 [scrollbar-width:thin]">
         {NAV.map(item=>{const active=location.pathname===item.to;const Icon=item.icon;return <Link key={item.to} to={item.to} onClick={()=>setMobileNav(false)} className={`group relative flex items-center gap-3 rounded-2xl px-3 py-3.5 transition-all duration-300 ${active?"bg-primary text-primary-foreground shadow-[0_12px_30px_-16px_var(--primary)]":"text-muted-foreground hover:translate-x-1 hover:bg-white/70 hover:text-foreground"}`}><Icon size={18}/><span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{item.label}</span><span className={`mt-0.5 block text-[10px] ${active?"text-primary-foreground/70":"text-muted-foreground"}`}>{item.detail}</span></span>{active&&<ChevronRight size={15}/>}</Link>})}
         <div className="my-2 border-t border-sidebar-border/70" /><p className="px-3 pb-1 pt-2 text-[9px] leading-4 text-muted-foreground">Os módulos abaixo estão em desenvolvimento e ainda não estão disponíveis.</p>
         {WORKSPACE.map(item=>{const Icon=item.icon;return <button key={item.label} type="button" onClick={()=>toast.info(`${item.label}: módulo em preparação`)} className="group flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-muted-foreground transition-all hover:translate-x-1 hover:bg-white/70 hover:text-foreground"><Icon size={17}/><span className="min-w-0 flex-1"><span className="block text-[13px] font-semibold">{item.label}</span><span className="mt-0.5 block text-[10px]">{item.detail}</span></span><span className="rounded-full border border-gold/30 px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-gold-foreground">Indisponível</span></button>})}
       </nav>
-      <div className="mt-3 shrink-0 rounded-2xl border border-gold/25 bg-gradient-to-br from-white to-gold-soft/60 p-4">
-        <div className="mb-3 flex items-center justify-between"><CalendarDays size={17} className="text-gold-foreground"/><span className="text-[9px] font-bold tracking-[.16em] text-gold-foreground">SAVE THE DATE</span></div>
-        <p className="font-serif text-2xl text-foreground">21.05.2027</p><p className="mt-1 text-[10px] text-muted-foreground">O grande dia está chegando.</p>
-        <div className="mt-4 h-px bg-gold/30"/><p className="mt-3 flex items-center gap-2 text-[10px] text-muted-foreground"><Activity size={12} className="text-primary"/> Ambiente privado e monitorado</p>
-      </div>
-      <div className="mt-3 shrink-0 flex items-center gap-2 px-2 text-[10px] text-muted-foreground"><span className="size-1.5 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]"/> Sistema operacional</div>
+      <div className="mt-3 shrink-0 flex items-center gap-2 px-2 pb-1 text-[10px] text-muted-foreground"><span className="size-1.5 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]"/> Sistema operacional</div>
     </aside>
 
     <div className="lg:pl-[258px]">
