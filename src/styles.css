@@ -228,3 +228,17 @@ table thead tr { background: oklch(0.96 0.018 91 / .8); }
 table thead th { color: oklch(0.45 0.025 120); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 table tbody tr { transition: background-color .2s ease; }
 table tbody tr:hover { background: oklch(0.95 0.025 125 / .42); }
+
+
+/* Workspace: scroll by touch/trackpad without a visible scrollbar */
+.workspace-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+.workspace-scroll::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
