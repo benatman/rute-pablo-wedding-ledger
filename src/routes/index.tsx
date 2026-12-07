@@ -37,6 +37,8 @@ function SignInPage() {
           email: email.trim().toLowerCase(), password,
         });
         if (error) throw error;
+        const { error: claimError } = await supabase.rpc("claim_admin_invitation");
+        if (claimError) throw claimError;
         await navigate({ to: "/dashboard" });
       }
     } catch (error) {
