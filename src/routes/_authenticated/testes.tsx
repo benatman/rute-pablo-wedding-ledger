@@ -21,7 +21,7 @@ type SimulationPayload = {
 
 function payloadOf(value: Json): SimulationPayload {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-  return value as SimulationPayload;
+  return value as unknown as SimulationPayload;
 }
 
 function formatBRL(cents: number) {
