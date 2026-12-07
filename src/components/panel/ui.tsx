@@ -21,16 +21,16 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-8 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-end sm:justify-between">
+    <div className="mb-8 flex flex-col gap-4 border-b border-gold/30 pb-7 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
         {eyebrow ? (
-          <p className="mb-1 text-xs font-semibold tracking-[0.22em] text-gold-foreground uppercase">
+          <p className="mb-2 text-[10px] font-bold tracking-[0.24em] text-gold-foreground uppercase">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="text-4xl leading-tight text-foreground">{title}</h1>
+        <h1 className="text-4xl leading-[1.05] tracking-tight text-foreground sm:text-5xl">{title}</h1>
         {description ? (
-          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{description}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{description}</p>
         ) : null}
       </div>
       {actions ? <div className="flex shrink-0 flex-wrap gap-2">{actions}</div> : null}
@@ -52,7 +52,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "rounded-md border border-border bg-card p-5",
+        "future-card rounded-[22px] p-5 sm:p-6",
         tone === "olive" && "border-primary/25 bg-olive-soft",
         tone === "gold" && "border-gold/40 bg-gold-soft",
         tone === "terracotta" && "border-destructive/20 bg-terracotta-soft",
