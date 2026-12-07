@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
-import { Route as AuthenticatedConvidadosRouteImport } from './routes/_authenticated/convidados'
+import { Route as AuthenticatedConvidadosRouteImport } from './routes/_authenticated/convidados'\nimport { Route as AuthenticatedConfirmacoesRouteImport } from './routes/_authenticated/confirmacoes'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ApiPublicInfinitepayCheckoutRouteImport } from './routes/api/public/infinitepay/checkout'
@@ -31,7 +31,7 @@ const AuthenticatedConvidadosRoute = AuthenticatedConvidadosRouteImport.update({
   path: '/convidados',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+const AuthenticatedConfirmacoesRoute = AuthenticatedConfirmacoesRouteImport.update({\n  id: '/confirmacoes',\n  path: '/confirmacoes',\n  getParentRoute: () => AuthenticatedRouteRoute,\n} as any)\nconst AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
@@ -132,7 +132,7 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_authenticated/convidados': {
+    '/_authenticated/confirmacoes': {\n      id: '/_authenticated/confirmacoes'\n      path: '/confirmacoes'\n      fullPath: '/confirmacoes'\n      preLoaderRoute: typeof AuthenticatedConfirmacoesRouteImport\n      parentRoute: typeof AuthenticatedRouteRoute\n    }\n    '/_authenticated/convidados': {
       id: '/_authenticated/convidados'
       path: '/convidados'
       fullPath: '/convidados'
