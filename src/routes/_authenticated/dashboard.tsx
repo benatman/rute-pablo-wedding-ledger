@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Activity, ArrowUpRight, CalendarDays, CheckCircle2, CircleDashed, Clock3, Gift, Heart, Sparkles, Users, Wallet } from "lucide-react";
+import { Activity, ArrowUpRight, BarChart3, CalendarDays, CheckCircle2, CircleDashed, Clock3, Gift, Heart, Sparkles, Users, Wallet } from "lucide-react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 import { ErrorBlock, LoadingBlock } from "@/components/panel/ui";
@@ -86,7 +86,7 @@ function DashboardPage() {
       <div className="grid gap-5 lg:grid-cols-3">
         <div className="future-card rounded-[24px] p-5"><div className="mb-3 flex items-center gap-2 text-primary"><Activity size={16}/><span className="text-[10px] font-bold uppercase tracking-[.16em]">Integridade dos dados</span></div><p className="font-serif text-2xl text-foreground">{stats.data.guests_total===EXPECTED_GUESTS&&stats.data.invitations_total===EXPECTED_INVITATIONS?"Cadastro validado":"Verificação necessária"}</p><p className="mt-1 text-xs text-muted-foreground">Comparação com a base oficial de convidados.</p></div>
         <div className="future-card rounded-[24px] p-5"><div className="mb-3 flex items-center gap-2 text-gold-foreground"><Heart size={16}/><span className="text-[10px] font-bold uppercase tracking-[.16em]">O grande dia</span></div><p className="font-serif text-2xl text-foreground">Rute & Pablo</p><p className="mt-1 text-xs text-muted-foreground">21 de maio de 2027 · celebração do amor.</p></div>
-        <Link to="/convidados" className="future-card group rounded-[24px] p-5 transition-all"><div className="mb-3 flex items-center gap-2 text-primary"><ChartNoAxesCombined size={16}/><span className="text-[10px] font-bold uppercase tracking-[.16em]">Ação rápida</span></div><p className="flex items-center justify-between font-serif text-2xl text-foreground">Gerenciar convidados <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"/></p><p className="mt-1 text-xs text-muted-foreground">Pesquisar, filtrar, editar e exportar RSVP.</p></Link>
+        <Link to="/convidados" className="future-card group rounded-[24px] p-5 transition-all"><div className="mb-3 flex items-center gap-2 text-primary"><BarChart3 size={16}/><span className="text-[10px] font-bold uppercase tracking-[.16em]">Ação rápida</span></div><p className="flex items-center justify-between font-serif text-2xl text-foreground">Gerenciar convidados <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"/></p><p className="mt-1 text-xs text-muted-foreground">Pesquisar, filtrar, editar e exportar RSVP.</p></Link>
       </div>
       <p className="mt-6 text-center text-[9px] font-semibold uppercase tracking-[.2em] text-muted-foreground">Live data <span className="mx-1 text-gold">✦</span> Supabase secured workspace <span className="mx-1 text-gold">✦</span> RP 2027</p>
     </>}
