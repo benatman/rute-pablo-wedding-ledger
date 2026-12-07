@@ -63,7 +63,6 @@ const ApiPublicInfinitepayWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/confirmacoes': typeof AuthenticatedConfirmacoesRoute
-  '/confirmacoes': typeof AuthenticatedConfirmacoesRoute
   '/convidados': typeof AuthenticatedConvidadosRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -72,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/confirmacoes': typeof AuthenticatedConfirmacoesRoute
   '/convidados': typeof AuthenticatedConvidadosRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -102,6 +102,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/confirmacoes'
     | '/convidados'
     | '/dashboard'
     | '/api/auth/$'
