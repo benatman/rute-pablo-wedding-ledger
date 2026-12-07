@@ -19,6 +19,7 @@ const NAV = [
   { to: "/dashboard", label: "Visão geral" },
   { to: "/convidados", label: "Convidados" },
   { to: "/importacao", label: "Importação" },
+  { to: "/testes", label: "Testes de pagamento" },
 ] as const;
 
 function AccountControls() {
