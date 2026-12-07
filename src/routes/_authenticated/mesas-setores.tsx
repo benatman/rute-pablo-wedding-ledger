@@ -11,7 +11,7 @@ function SeatingPage() {
  const q=useQuery(guestsQuery);
  const guests=q.data??[];
  const tables=useMemo(()=>{const m=new Map<string,typeof guests>();for(const g of guests){const k=guestTable(g)??"Sem mesa definida";m.set(k,[...(m.get(k)??[]),g]);}return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0],"pt-BR",{numeric:true}));},[guests]);
- const sectors=useMemo(()=>{const m=new Map<string,number>();for(const g of guests){const k=guestCategory(g)??guestCategory(g.invitation as any)??"Sem setor definido";m.set(k,(m.get(k)??0)+1);}return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0],"pt-BR"));},[guests]);
+ const sectors=useMemo(()=>{const m=new Map<string,number>();for(const g of guests){const k=guestCategory(g)??g.invitation.category??"Sem setor definido";m.set(k,(m.get(k)??0)+1);}return [...m.entries()].sort((a,b)=>a[0].localeCompare(b[0],"pt-BR"));},[guests]);
  return <><PageHeader eyebrow="Workspace · Organização" title="Mesas e setores" description="Visão consolidada da distribuição atual. Esta tela é somente leitura para preservar integralmente a setorização e as mesas já atribuídas."/>
  {q.isPending?<LoadingBlock/>:q.isError?<ErrorBlock error={q.error}/>:<>
  <div className="mb-6 grid gap-3 sm:grid-cols-3"><StatCard label="Convidados" value={String(guests.length)} hint="Base atual"/><StatCard label="Mesas / grupos" value={String(tables.filter(([n])=>n!=="Sem mesa definida").length)} hint="Identificações encontradas"/><StatCard label="Setores" value={String(sectors.filter(([n])=>n!=="Sem setor definido").length)} hint="Categorias existentes"/></div>
