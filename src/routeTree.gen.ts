@@ -62,6 +62,8 @@ const ApiPublicInfinitepayWebhookRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/confirmacoes': typeof AuthenticatedConfirmacoesRoute
+  '/confirmacoes': typeof AuthenticatedConfirmacoesRoute
   '/convidados': typeof AuthenticatedConvidadosRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -80,6 +82,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/_authenticated/confirmacoes': typeof AuthenticatedConfirmacoesRoute
   '/_authenticated/convidados': typeof AuthenticatedConvidadosRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -90,6 +93,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/confirmacoes'
     | '/convidados'
     | '/dashboard'
     | '/reset-password'
@@ -107,6 +111,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/_authenticated/confirmacoes'
     | '/_authenticated/convidados'
     | '/_authenticated/dashboard'
     | '/api/auth/$'
@@ -184,11 +189,13 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedConfirmacoesRoute: typeof AuthenticatedConfirmacoesRoute
   AuthenticatedConvidadosRoute: typeof AuthenticatedConvidadosRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedConfirmacoesRoute: AuthenticatedConfirmacoesRoute,
   AuthenticatedConvidadosRoute: AuthenticatedConvidadosRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
 }
