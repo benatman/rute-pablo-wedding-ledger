@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState, type FormEvent } from "react";
 import { toast } from "sonner";
+import { GuestImportDialog } from "@/components/panel/guest-import-dialog";
 
 import {
   ErrorBlock,
@@ -154,9 +155,12 @@ function GuestsPage() {
         title="Convidados e RSVP"
         description="Uma linha por pessoa. O grupo e a mesa aparecem em todas as linhas para diferenciar homônimos de famílias diferentes."
         actions={
-          <Button variant="outline" onClick={exportCsv} disabled={filtered.length === 0}>
-            Exportar CSV
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <GuestImportDialog />
+            <Button variant="outline" onClick={exportCsv} disabled={filtered.length === 0}>
+              Exportar CSV
+            </Button>
+          </div>
         }
       />
 
