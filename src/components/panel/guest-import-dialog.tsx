@@ -32,7 +32,9 @@ function parseCsv(text: string): string[][] {
 function readCsv(text: string): ImportInvitation[] {
   const rows = parseCsv(text.replace(/^\uFEFF/, ""));
   if (rows.length < 2) throw new Error("O CSV precisa ter cabeçalho e linhas de convidados.");
-  const headers = rows[0].map(normalize);
+  const headerRow = rows[0];
+  if (!headerRow) throw new Error("Cabeçalho CSV não encontrado.");
+  const headers = headerRow.map(normalize);
   const idx = (name: string) => headers.indexOf(normalize(name));
   const groupIdx = idx("grupo"), nameIdx = idx("nome"), tableIdx = idx("mesa"), categoryIdx = idx("categoria"), numberIdx = idx("convite");
   if ([groupIdx, nameIdx, numberIdx].some((i) => i < 0)) {
