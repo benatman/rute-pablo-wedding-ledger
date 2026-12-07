@@ -14,6 +14,11 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedConvidadosRouteImport } from './routes/_authenticated/convidados'
 import { Route as AuthenticatedConfirmacoesRouteImport } from './routes/_authenticated/confirmacoes'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedConfiguracoesRouteImport } from './routes/_authenticated/configuracoes'
+import { Route as AuthenticatedRelatoriosRouteImport } from './routes/_authenticated/relatorios'
+import { Route as AuthenticatedFinanceiroRouteImport } from './routes/_authenticated/financeiro'
+import { Route as AuthenticatedPresentesRouteImport } from './routes/_authenticated/presentes'
+import { Route as AuthenticatedMesasSetoresRouteImport } from './routes/_authenticated/mesas-setores'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ApiPublicInfinitepayCheckoutRouteImport } from './routes/api/public/infinitepay/checkout'
 import { Route as ApiPublicInfinitepayWebhookRouteImport } from './routes/api/public/infinitepay/webhook'
@@ -35,6 +40,31 @@ const AuthenticatedConvidadosRoute = AuthenticatedConvidadosRouteImport.update({
 const AuthenticatedConfirmacoesRoute = AuthenticatedConfirmacoesRouteImport.update({
   id: '/confirmacoes',
   path: '/confirmacoes',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMesasSetoresRoute = AuthenticatedMesasSetoresRouteImport.update({
+  id: '/mesas-setores',
+  path: '/mesas-setores',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPresentesRoute = AuthenticatedPresentesRouteImport.update({
+  id: '/presentes',
+  path: '/presentes',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedFinanceiroRoute = AuthenticatedFinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRelatoriosRoute = AuthenticatedRelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedConfiguracoesRoute = AuthenticatedConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
@@ -64,6 +94,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/confirmacoes': typeof AuthenticatedConfirmacoesRoute
   '/convidados': typeof AuthenticatedConvidadosRoute
+  '/mesas-setores': typeof AuthenticatedMesasSetoresRoute
+  '/presentes': typeof AuthenticatedPresentesRoute
+  '/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/relatorios': typeof AuthenticatedRelatoriosRoute
+  '/configuracoes': typeof AuthenticatedConfiguracoesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/reset-password': typeof ResetPasswordRoute
   '/api/public/infinitepay/checkout': typeof ApiPublicInfinitepayCheckoutRoute
@@ -84,6 +119,11 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_authenticated/confirmacoes': typeof AuthenticatedConfirmacoesRoute
   '/_authenticated/convidados': typeof AuthenticatedConvidadosRoute
+  '/_authenticated/mesas-setores': typeof AuthenticatedMesasSetoresRoute
+  '/_authenticated/presentes': typeof AuthenticatedPresentesRoute
+  '/_authenticated/financeiro': typeof AuthenticatedFinanceiroRoute
+  '/_authenticated/relatorios': typeof AuthenticatedRelatoriosRoute
+  '/_authenticated/configuracoes': typeof AuthenticatedConfiguracoesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/reset-password': typeof ResetPasswordRoute
   '/api/public/infinitepay/checkout': typeof ApiPublicInfinitepayCheckoutRoute
@@ -95,6 +135,11 @@ export interface FileRouteTypes {
     | '/'
     | '/confirmacoes'
     | '/convidados'
+    | '/mesas-setores'
+    | '/presentes'
+    | '/financeiro'
+    | '/relatorios'
+    | '/configuracoes'
     | '/dashboard'
     | '/reset-password'
     | '/api/public/infinitepay/checkout'
@@ -158,6 +203,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedConvidadosRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/mesas-setores': {
+      id: '/_authenticated/mesas-setores'
+      path: '/mesas-setores'
+      fullPath: '/mesas-setores'
+      preLoaderRoute: typeof AuthenticatedMesasSetoresRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/presentes': {
+      id: '/_authenticated/presentes'
+      path: '/presentes'
+      fullPath: '/presentes'
+      preLoaderRoute: typeof AuthenticatedPresentesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/financeiro': {
+      id: '/_authenticated/financeiro'
+      path: '/financeiro'
+      fullPath: '/financeiro'
+      preLoaderRoute: typeof AuthenticatedFinanceiroRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/relatorios': {
+      id: '/_authenticated/relatorios'
+      path: '/relatorios'
+      fullPath: '/relatorios'
+      preLoaderRoute: typeof AuthenticatedRelatoriosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/configuracoes': {
+      id: '/_authenticated/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/configuracoes'
+      preLoaderRoute: typeof AuthenticatedConfiguracoesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -192,12 +272,22 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedConfirmacoesRoute: typeof AuthenticatedConfirmacoesRoute
   AuthenticatedConvidadosRoute: typeof AuthenticatedConvidadosRoute
+  AuthenticatedMesasSetoresRoute: typeof AuthenticatedMesasSetoresRoute
+  AuthenticatedPresentesRoute: typeof AuthenticatedPresentesRoute
+  AuthenticatedFinanceiroRoute: typeof AuthenticatedFinanceiroRoute
+  AuthenticatedRelatoriosRoute: typeof AuthenticatedRelatoriosRoute
+  AuthenticatedConfiguracoesRoute: typeof AuthenticatedConfiguracoesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedConfirmacoesRoute: AuthenticatedConfirmacoesRoute,
   AuthenticatedConvidadosRoute: AuthenticatedConvidadosRoute,
+  AuthenticatedMesasSetoresRoute: AuthenticatedMesasSetoresRoute,
+  AuthenticatedPresentesRoute: AuthenticatedPresentesRoute,
+  AuthenticatedFinanceiroRoute: AuthenticatedFinanceiroRoute,
+  AuthenticatedRelatoriosRoute: AuthenticatedRelatoriosRoute,
+  AuthenticatedConfiguracoesRoute: AuthenticatedConfiguracoesRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
 }
 
