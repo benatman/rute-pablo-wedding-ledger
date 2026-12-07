@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedConvidadosRouteImport } from './routes/_authenticated/convidados'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedImportacaoRouteImport } from './routes/_authenticated/importacao'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiPublicInfinitepayCheckoutRouteImport } from './routes/api/public/infinitepay/checkout'
 import { Route as ApiPublicInfinitepayWebhookRouteImport } from './routes/api/public/infinitepay/webhook'
@@ -34,6 +35,11 @@ const AuthenticatedConvidadosRoute = AuthenticatedConvidadosRouteImport.update({
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedImportacaoRoute = AuthenticatedImportacaoRouteImport.update({
+  id: '/importacao',
+  path: '/importacao',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/convidados': typeof AuthenticatedConvidadosRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/importacao': typeof AuthenticatedImportacaoRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/infinitepay/checkout': typeof ApiPublicInfinitepayCheckoutRoute
   '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/convidados': typeof AuthenticatedConvidadosRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/importacao': typeof AuthenticatedImportacaoRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/infinitepay/checkout': typeof ApiPublicInfinitepayCheckoutRoute
   '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_authenticated/convidados': typeof AuthenticatedConvidadosRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/importacao': typeof AuthenticatedImportacaoRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/infinitepay/checkout': typeof ApiPublicInfinitepayCheckoutRoute
   '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
     | '/'
     | '/convidados'
     | '/dashboard'
+    | '/importacao'
     | '/api/auth/$'
     | '/api/public/infinitepay/checkout'
     | '/api/public/infinitepay/webhook'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
     | '/'
     | '/convidados'
     | '/dashboard'
+    | '/importacao'
     | '/api/auth/$'
     | '/api/public/infinitepay/checkout'
     | '/api/public/infinitepay/webhook'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/_authenticated/convidados'
     | '/_authenticated/dashboard'
+    | '/_authenticated/importacao'
     | '/api/auth/$'
     | '/api/public/infinitepay/checkout'
     | '/api/public/infinitepay/webhook'
@@ -146,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/importacao': {
+      id: '/_authenticated/importacao'
+      path: '/importacao'
+      fullPath: '/importacao'
+      preLoaderRoute: typeof AuthenticatedImportacaoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -173,11 +192,13 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedConvidadosRoute: typeof AuthenticatedConvidadosRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedImportacaoRoute: typeof AuthenticatedImportacaoRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedConvidadosRoute: AuthenticatedConvidadosRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedImportacaoRoute: AuthenticatedImportacaoRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

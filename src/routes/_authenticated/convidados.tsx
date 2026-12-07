@@ -1,8 +1,15 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { Link, createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
+import {
+  AddGuestForm,
+  DeleteGuestButton,
+  DeleteInvitationButton,
+  NewInvitationDialog,
+  useInvalidateGuests,
+} from "@/components/panel/guest-admin";
 import {
   ErrorBlock,
   EmptyState,
@@ -154,9 +161,15 @@ function GuestsPage() {
         title="Convidados e RSVP"
         description="Uma linha por pessoa. O grupo e a mesa aparecem em todas as linhas para diferenciar homônimos de famílias diferentes."
         actions={
-          <Button variant="outline" onClick={exportCsv} disabled={filtered.length === 0}>
-            Exportar CSV
-          </Button>
+          <>
+            <Button variant="outline" asChild>
+              <Link to="/importacao">Importação</Link>
+            </Button>
+            <NewInvitationDialog />
+            <Button variant="outline" onClick={exportCsv} disabled={filtered.length === 0}>
+              Exportar CSV
+            </Button>
+          </>
         }
       />
 
@@ -167,7 +180,10 @@ function GuestsPage() {
       ) : all.length === 0 ? (
         <EmptyState title="Lista de convidados ainda não importada">
           Aguardando o PDF oficial. A importação só é aceita com exatamente {EXPECTED_GUESTS} pessoas
-          em {EXPECTED_INVITATIONS} convites, todos como pendentes.
+          em {EXPECTED_INVITATIONS} convites, todos como pendentes.{" "}
+          <Link to="/importacao" className="font-medium text-primary underline underline-offset-4">
+            Abrir a importação
+          </Link>
         </EmptyState>
       ) : (
         <>
@@ -289,6 +305,7 @@ function GuestsPage() {
               members={all.filter((g) => g.invitation_id === selected.invitationId)}
               guestId={selected.guestId}
               onSelectGuest={(guestId) => setSelected({ invitationId: selected.invitationId, guestId })}
+              onClose={() => setSelected(null)}
             />
           ) : null}
         </SheetContent>
@@ -297,25 +314,16 @@ function GuestsPage() {
   );
 }
 
-function useInvalidateGuests() {
-  const queryClient = useQueryClient();
-  return () =>
-    Promise.all([
-      queryClient.invalidateQueries({ queryKey: ["guests"] }),
-      queryClient.invalidateQueries({ queryKey: ["invitations"] }),
-      queryClient.invalidateQueries({ queryKey: ["dashboard_stats"] }),
-      queryClient.invalidateQueries({ queryKey: ["audit_log"] }),
-    ]);
-}
-
 function InvitationDetail({
   members,
   guestId,
   onSelectGuest,
+  onClose,
 }: {
   members: GuestWithInvitation[];
   guestId: string | null;
   onSelectGuest: (id: string | null) => void;
+  onClose: () => void;
 }) {
   const first = members[0];
   if (!first) return null;
@@ -352,12 +360,25 @@ function InvitationDetail({
             </li>
           ))}
         </ul>
+        <div className="mt-3">
+          <AddGuestForm invitation={invitation} members={members} />
+        </div>
       </section>
 
       {guest ? (
-        <GuestForm key={`${guest.id}:${guest.updated_at}`} guest={guest} />
+        <>
+          <GuestForm key={`${guest.id}:${guest.updated_at}`} guest={guest} />
+          <DeleteGuestButton
+            guest={guest}
+            isLast={members.length === 1}
+            onDeleted={() => onSelectGuest(null)}
+          />
+        </>
       ) : (
-        <InvitationForm key={`${invitation.id}:${invitation.updated_at}`} invitation={invitation} />
+        <>
+          <InvitationForm key={`${invitation.id}:${invitation.updated_at}`} invitation={invitation} />
+          <DeleteInvitationButton invitation={invitation} members={members} onDeleted={onClose} />
+        </>
       )}
     </div>
   );
