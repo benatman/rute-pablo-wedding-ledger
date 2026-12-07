@@ -13,7 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedConvidadosRouteImport } from './routes/_authenticated/convidados'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ApiPublicInfinitepayCheckoutRouteImport } from './routes/api/public/infinitepay/checkout'
 import { Route as ApiPublicInfinitepayWebhookRouteImport } from './routes/api/public/infinitepay/webhook'
 
@@ -36,9 +36,9 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicInfinitepayCheckoutRoute =
@@ -58,7 +58,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/convidados': typeof AuthenticatedConvidadosRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/api/public/infinitepay/checkout': typeof ApiPublicInfinitepayCheckoutRoute
   '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
 }
@@ -66,7 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/convidados': typeof AuthenticatedConvidadosRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/api/public/infinitepay/checkout': typeof ApiPublicInfinitepayCheckoutRoute
   '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
 }
@@ -76,7 +76,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_authenticated/convidados': typeof AuthenticatedConvidadosRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/api/public/infinitepay/checkout': typeof ApiPublicInfinitepayCheckoutRoute
   '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
 }
@@ -86,7 +86,7 @@ export interface FileRouteTypes {
     | '/'
     | '/convidados'
     | '/dashboard'
-    | '/api/auth/$'
+    | '/reset-password'
     | '/api/public/infinitepay/checkout'
     | '/api/public/infinitepay/webhook'
   fileRoutesByTo: FileRoutesByTo
@@ -111,7 +111,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ApiPublicInfinitepayCheckoutRoute: typeof ApiPublicInfinitepayCheckoutRoute
   ApiPublicInfinitepayWebhookRoute: typeof ApiPublicInfinitepayWebhookRoute
 }
@@ -146,11 +146,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/infinitepay/checkout': {
@@ -186,7 +186,7 @@ const AuthenticatedRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ApiPublicInfinitepayCheckoutRoute: ApiPublicInfinitepayCheckoutRoute,
   ApiPublicInfinitepayWebhookRoute: ApiPublicInfinitepayWebhookRoute,
 }

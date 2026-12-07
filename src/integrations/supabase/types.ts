@@ -455,6 +455,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      claim_admin_invitation: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "admin"
