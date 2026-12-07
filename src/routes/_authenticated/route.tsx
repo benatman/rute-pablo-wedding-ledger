@@ -3,7 +3,7 @@ import type { User } from "@supabase/supabase-js";
 import { useQuery } from "@tanstack/react-query";
 import { Link, Outlet, createFileRoute, useLocation, useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { Activity, ArrowUpRight, CalendarDays, ChartNoAxesCombined, ChevronRight, CircleHelp, Command, Gift, LayoutDashboard, LogOut, Menu, ShieldCheck, Users, X } from "lucide-react";
+import { Activity, ArrowUpRight, BarChart3, CalendarDays, CheckCircle2, ChevronRight, Gift, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, Users, Wallet, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ErrorBlock, LoadingBlock } from "@/components/panel/ui";
@@ -15,6 +15,15 @@ export const Route = createFileRoute("/_authenticated")({ component: PanelLayout
 const NAV = [
   { to: "/dashboard", label: "Visão geral", detail: "Central de comando", icon: LayoutDashboard },
   { to: "/convidados", label: "Convidados", detail: "Lista e confirmações", icon: Users },
+] as const;
+
+const WORKSPACE = [
+  { label: "Confirmação de presença", detail: "Acompanhamento RSVP", icon: CheckCircle2 },
+  { label: "Mesas e setores", detail: "Organização dos lugares", icon: LayoutDashboard },
+  { label: "Lista de presentes", detail: "Presentes e contribuições", icon: Gift },
+  { label: "Financeiro", detail: "Recebimentos e pagamentos", icon: Wallet },
+  { label: "Relatórios", detail: "Indicadores e exportações", icon: BarChart3 },
+  { label: "Configurações", detail: "Preferências do painel", icon: Settings },
 ] as const;
 
 function AccountControls({ user }: { user: User }) {
@@ -51,12 +60,14 @@ function PanelLayout() {
   return <div className="min-h-screen bg-background">
     <aside className="fixed inset-y-0 left-0 z-30 hidden w-[258px] flex-col border-r border-sidebar-border bg-sidebar/90 px-5 py-6 backdrop-blur-xl lg:flex">
       <Link to="/dashboard" className="mb-10 flex items-center gap-3 px-2">
-        <span className="grid size-12 place-items-center rounded-2xl border border-gold/50 bg-white/70 font-serif text-2xl text-primary shadow-sm">RP</span>
+        <span className="grid size-14 shrink-0 place-items-center rounded-full border border-gold/40 bg-white/80 p-1 shadow-sm"><img src="/brand/rp-monogram.svg" alt="Monograma Rute e Pablo" className="h-full w-full object-contain" /></span>
         <span><span className="block font-serif text-xl leading-none text-foreground">Rute & Pablo</span><span className="mt-1 block text-[9px] font-bold uppercase tracking-[.24em] text-gold-foreground">Wedding command</span></span>
       </Link>
       <div className="mb-3 px-3 text-[9px] font-bold uppercase tracking-[.24em] text-muted-foreground">Workspace</div>
       <nav aria-label="Navegação principal" className="grid gap-1">
         {NAV.map(item=>{const active=location.pathname===item.to;const Icon=item.icon;return <Link key={item.to} to={item.to} onClick={()=>setMobileNav(false)} className={`group relative flex items-center gap-3 rounded-2xl px-3 py-3.5 transition-all duration-300 ${active?"bg-primary text-primary-foreground shadow-[0_12px_30px_-16px_var(--primary)]":"text-muted-foreground hover:translate-x-1 hover:bg-white/70 hover:text-foreground"}`}><Icon size={18}/><span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{item.label}</span><span className={`mt-0.5 block text-[10px] ${active?"text-primary-foreground/70":"text-muted-foreground"}`}>{item.detail}</span></span>{active&&<ChevronRight size={15}/>}</Link>})}
+        <div className="my-2 border-t border-sidebar-border/70" />
+        {WORKSPACE.map(item=>{const Icon=item.icon;return <button key={item.label} type="button" onClick={()=>toast.info(`${item.label}: módulo em preparação`)} className="group flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-muted-foreground transition-all hover:translate-x-1 hover:bg-white/70 hover:text-foreground"><Icon size={17}/><span className="min-w-0 flex-1"><span className="block text-[13px] font-semibold">{item.label}</span><span className="mt-0.5 block text-[10px]">{item.detail}</span></span><span className="rounded-full border border-gold/30 px-2 py-0.5 text-[8px] font-bold uppercase tracking-wider text-gold-foreground">Em breve</span></button>})}
       </nav>
       <div className="mt-auto rounded-2xl border border-gold/25 bg-gradient-to-br from-white to-gold-soft/60 p-4">
         <div className="mb-3 flex items-center justify-between"><CalendarDays size={17} className="text-gold-foreground"/><span className="text-[9px] font-bold tracking-[.16em] text-gold-foreground">SAVE THE DATE</span></div>
@@ -75,7 +86,7 @@ function PanelLayout() {
           </div>
           <div className="flex items-center gap-2 sm:gap-4"><div className="hidden items-center gap-2 rounded-full border border-primary/15 bg-primary/5 px-3 py-2 text-[10px] font-semibold text-primary sm:flex"><span className="size-1.5 animate-pulse rounded-full bg-emerald-500"/> LIVE SYSTEM</div><AccountControls user={user}/></div>
         </div>
-        {mobileNav&&<nav className="border-t bg-card px-4 py-3 lg:hidden">{NAV.map(item=>{const Icon=item.icon;return <Link key={item.to} to={item.to} onClick={()=>setMobileNav(false)} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-muted"><Icon size={17}/>{item.label}<ArrowUpRight size={14} className="ml-auto"/></Link>})}</nav>}
+        {mobileNav&&<nav className="border-t bg-card px-4 py-3 lg:hidden">{NAV.map(item=>{const Icon=item.icon;return <Link key={item.to} to={item.to} onClick={()=>setMobileNav(false)} className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium hover:bg-muted"><Icon size={17}/>{item.label}<ArrowUpRight size={14} className="ml-auto"/></Link>})}{WORKSPACE.map(item=>{const Icon=item.icon;return <button key={item.label} type="button" onClick={()=>{setMobileNav(false);toast.info(`${item.label}: módulo em preparação`);}} className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-muted-foreground hover:bg-muted"><Icon size={17}/>{item.label}<span className="ml-auto text-[9px] uppercase tracking-wider">Em breve</span></button>})}</nav>}
       </header>
       <main className="mx-auto min-h-[calc(100vh-76px)] max-w-[1600px] px-4 py-7 sm:px-7 sm:py-9 xl:px-10">
         {access.isPending?<LoadingBlock label="Validando permissões de acesso…"/>:access.isError?<ErrorBlock error={access.error}/>:access.data?<div className="animate-page-in"><Outlet/></div>:<div className="mx-auto max-w-xl rounded-3xl border bg-card p-9 text-center shadow-sm"><ShieldCheck className="mx-auto mb-4 text-gold" size={34}/><h1 className="text-4xl text-foreground">Acesso pendente</h1><div className="mx-auto my-5 h-px w-20 bg-gold"/><p className="text-sm leading-6 text-muted-foreground">Esta conta está conectada, mas ainda não foi autorizada como administradora. Somente as contas de Rute e Pablo têm acesso aos dados. Nenhuma informação é exibida até a autorização.</p></div>}
