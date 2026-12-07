@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Activity, ArrowUpRight, BarChart3, CalendarDays, CheckCircle2, CircleDashed, Clock3, Gift, Heart, Sparkles, Users, Wallet } from "lucide-react";
@@ -14,7 +15,16 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 });
 
 const COLORS = ["#526b50", "#c6a45e", "#bd7664"];
-const daysUntilWedding = () => Math.max(0, Math.ceil((Date.UTC(2027, 4, 21) - new Date().setHours(0,0,0,0)) / 86400000));
+const weddingTimestamp = new Date("2027-05-21T17:00:00-03:00").getTime();
+const getCountdown = () => {
+  const remaining = Math.max(0, weddingTimestamp - Date.now());
+  return {
+    days: Math.floor(remaining / 86400000),
+    hours: Math.floor((remaining % 86400000) / 3600000),
+    minutes: Math.floor((remaining % 3600000) / 60000),
+    seconds: Math.floor((remaining % 60000) / 1000),
+  };
+};
 
 function Metric({ label, value, hint, icon: Icon, tone = "olive", delay = 0 }: {
   label: string; value: string; hint: string; icon: typeof Users; tone?: "olive" | "gold" | "rose"; delay?: number;
@@ -34,7 +44,11 @@ function Panel({title,subtitle,children,action}:{title:string;subtitle:string;ch
 
 function DashboardPage() {
   const stats = useQuery(dashboardStatsQuery);
-  const days = daysUntilWedding();
+  const [countdown, setCountdown] = useState(getCountdown);
+  useEffect(() => {
+    const timer = window.setInterval(() => setCountdown(getCountdown()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
   return <>
     <div className="mb-8 flex flex-col gap-7">
       <div className="animate-page-in">
@@ -42,10 +56,15 @@ function DashboardPage() {
         <h1 className="max-w-3xl font-serif text-4xl leading-[1.02] tracking-tight text-foreground sm:text-5xl xl:text-[58px]">Cada detalhe, <span className="italic text-primary">em perfeita</span> harmonia.</h1>
         <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">A central de comando de Rute & Pablo. Acompanhe confirmações, convidados e a evolução dos preparativos em um só lugar.</p>
       </div>
-      <div className="future-card future-grid shimmer-line animate-rise relative mx-auto w-full max-w-[420px] rounded-[24px] px-7 py-6 text-center" style={{animationDelay:"120ms"}}>
-        <div className="relative z-10 flex items-center justify-center gap-2"><CalendarDays size={17} className="text-primary"/><span className="text-[9px] font-bold tracking-[.2em] text-gold-foreground">CONTAGEM REGRESSIVA</span></div>
-        <div className="relative z-10 mt-3 flex flex-col items-center justify-center"><span className="font-serif text-6xl leading-none text-foreground tabular-nums">{days}</span><span className="mt-2 text-xs text-muted-foreground">dias para o sim</span></div>
-        <p className="relative z-10 mt-4 text-[10px] font-semibold tracking-[.14em] text-primary">21 MAI 2027 <span className="mx-1 text-gold">✦</span> VALE VERDE</p>
+      <div className="future-card future-grid shimmer-line animate-rise relative mx-auto w-full max-w-[720px] rounded-[28px] px-6 py-8 text-center sm:px-10" style={{animationDelay:"120ms"}}>
+        <div className="relative z-10 flex items-center justify-center gap-2"><CalendarDays size={17} className="text-primary"/><span className="text-[10px] font-bold tracking-[.22em] text-gold-foreground">CONTAGEM REGRESSIVA</span></div>
+        <div className="relative z-10 mx-auto mt-7 grid max-w-[600px] grid-cols-4 gap-2 sm:gap-5">
+          {[{value:countdown.days,label:"dias"},{value:countdown.hours,label:"horas"},{value:countdown.minutes,label:"minutos"},{value:countdown.seconds,label:"segundos"}].map((item)=><div key={item.label} className="flex min-w-0 flex-col items-center">
+            <span className="font-serif text-4xl leading-none text-foreground tabular-nums sm:text-6xl">{String(item.value).padStart(2,"0")}</span>
+            <span className="mt-3 text-[9px] font-semibold uppercase tracking-[.16em] text-muted-foreground sm:text-[10px]">{item.label}</span>
+          </div>)}
+        </div>
+        <p className="relative z-10 mt-8 text-[10px] font-semibold tracking-[.16em] text-primary">21 MAI 2027 <span className="mx-1 text-gold">✦</span> VALE VERDE</p>
       </div>
     </div>
 
@@ -83,12 +102,10 @@ function DashboardPage() {
         </Panel>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-3">
-        <div className="future-card rounded-[24px] p-5"><div className="mb-3 flex items-center gap-2 text-primary"><Activity size={16}/><span className="text-[10px] font-bold uppercase tracking-[.16em]">Integridade dos dados</span></div><p className="font-serif text-2xl text-foreground">{stats.data.guests_total===EXPECTED_GUESTS&&stats.data.invitations_total===EXPECTED_INVITATIONS?"Cadastro validado":"Verificação necessária"}</p><p className="mt-1 text-xs text-muted-foreground">Comparação com a base oficial de convidados.</p></div>
-        <div className="future-card rounded-[24px] p-5"><div className="mb-3 flex items-center gap-2 text-gold-foreground"><Heart size={16}/><span className="text-[10px] font-bold uppercase tracking-[.16em]">O grande dia</span></div><p className="font-serif text-2xl text-foreground">Rute & Pablo</p><p className="mt-1 text-xs text-muted-foreground">21 de maio de 2027 · celebração do amor.</p></div>
-        <Link to="/convidados" className="future-card group rounded-[24px] p-5 transition-all"><div className="mb-3 flex items-center gap-2 text-primary"><BarChart3 size={16}/><span className="text-[10px] font-bold uppercase tracking-[.16em]">Ação rápida</span></div><p className="flex items-center justify-between font-serif text-2xl text-foreground">Gerenciar convidados <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"/></p><p className="mt-1 text-xs text-muted-foreground">Pesquisar, filtrar, editar e exportar RSVP.</p></Link>
-      </div>
-      <p className="mt-6 text-center text-[9px] font-semibold uppercase tracking-[.2em] text-muted-foreground">Live data <span className="mx-1 text-gold">✦</span> Supabase secured workspace <span className="mx-1 text-gold">✦</span> RP 2027</p>
+      <footer className="mt-12 border-t border-border/70 pt-8 pb-2 text-center">
+        <p className="font-serif text-2xl text-foreground">Rute & Pablo</p>
+        <p className="mt-2 text-[10px] font-semibold uppercase tracking-[.2em] text-muted-foreground">21 de maio de 2027</p>
+      </footer>
     </>}
   </>;
 }
