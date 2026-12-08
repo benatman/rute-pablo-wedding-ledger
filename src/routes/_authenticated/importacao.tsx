@@ -27,8 +27,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
-  EXPECTED_GUESTS,
-  EXPECTED_INVITATIONS,
   findImportNotices,
   planChangeCount,
   planGuestImport,
