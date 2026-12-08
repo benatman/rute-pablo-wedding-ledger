@@ -54,11 +54,7 @@ export const giftCategoriesQuery = queryOptions({
 export const giftsQuery = queryOptions({
   queryKey: ["gifts"],
   queryFn: async (): Promise<Gift[]> => {
-    const { data, error } = await supabase
-      .from("gifts")
-      .select("*")
-      .eq("is_available", true)
-      .order("name");
+    const { data, error } = await supabase.from("gifts").select("*").order("name");
     if (error) throw error;
     return data;
   },
@@ -73,7 +69,6 @@ export const paymentsQuery = queryOptions({
       const { data, error } = await supabase
         .from("payments")
         .select("*")
-        .eq("is_test", false)
         .order("created_at", { ascending: false })
         .range(from, from + page - 1);
       if (error) throw error;
