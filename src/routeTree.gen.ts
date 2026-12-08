@@ -98,7 +98,7 @@ export interface FileRoutesByTo {
   '/mesas': typeof AuthenticatedMesasRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
   '/configuracoes': typeof AuthenticatedConfiguracoesRoute
-  '/api/auth/
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/infinitepay/checkout': typeof ApiPublicInfinitepayCheckoutRoute
   '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
 }
