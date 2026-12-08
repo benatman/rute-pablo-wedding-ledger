@@ -1,4 +1,4 @@
-/** Totais da lista oficial de convidados. A importação é recusada se não baterem. */
+/** Totais de referência da lista inicial; não são limites para novas inclusões. */
 export const EXPECTED_GUESTS = 134;
 export const EXPECTED_INVITATIONS = 49;
 
@@ -41,16 +41,12 @@ const clean = (v: string | null | undefined): string | null => {
 };
 
 /**
- * Confere a lista oficial antes de gravar no banco: 49 convites, 134 pessoas,
- * nenhum convite vazio, nenhum nome em branco e nenhuma pessoa repetida dentro do mesmo convite.
- * Homônimos em convites diferentes são permitidos.
+ * Valida a estrutura sem impor total fixo de pessoas ou convites. Totais podem ser
+ * conferidos opcionalmente passando `expected`. Homônimos em convites diferentes são permitidos.
  */
 export function validateGuestImport(
   data: readonly ImportInvitation[],
-  expected: { invitations: number; guests: number } = {
-    invitations: EXPECTED_INVITATIONS,
-    guests: EXPECTED_GUESTS,
-  },
+  expected?: { invitations: number; guests: number },
 ): ImportValidation {
   const errors: string[] = [];
   const numbers = new Set<number>();
@@ -80,10 +76,10 @@ export function validateGuestImport(
     }
   }
 
-  if (data.length !== expected.invitations) {
+  if (expected && data.length !== expected.invitations) {
     errors.push(`Esperados ${expected.invitations} convites, encontrados ${data.length}`);
   }
-  if (guests !== expected.guests) {
+  if (expected && guests !== expected.guests) {
     errors.push(`Esperadas ${expected.guests} pessoas, encontradas ${guests}`);
   }
   return { ok: errors.length === 0, invitations: data.length, guests, errors };
