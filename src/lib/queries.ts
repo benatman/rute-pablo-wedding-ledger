@@ -73,6 +73,7 @@ export const paymentsQuery = queryOptions({
       const { data, error } = await supabase
         .from("payments")
         .select("*")
+        .eq("is_test", false)
         .order("created_at", { ascending: false })
         .range(from, from + page - 1);
       if (error) throw error;
