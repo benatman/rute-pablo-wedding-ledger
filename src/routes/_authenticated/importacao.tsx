@@ -27,8 +27,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import {
-  EXPECTED_GUESTS,
-  EXPECTED_INVITATIONS,
   findImportNotices,
   planChangeCount,
   planGuestImport,
@@ -101,20 +99,19 @@ function ImportPage() {
             <StatCard
               label="Convites na lista"
               value={String(validation.invitations)}
-              hint={`Esperado: exatamente ${EXPECTED_INVITATIONS}`}
-              tone={validation.invitations === EXPECTED_INVITATIONS ? "olive" : "terracotta"}
+              hint="Referência da lista oficial; não é limite de cadastro"
+              tone="olive"
             />
             <StatCard
               label="Pessoas na lista"
               value={String(validation.guests)}
-              hint={`Esperado: exatamente ${EXPECTED_GUESTS}`}
-              tone={validation.guests === EXPECTED_GUESTS ? "olive" : "terracotta"}
+              hint="Referência da lista oficial; não é limite de cadastro"
+              tone="olive"
             />
           </div>
           {validation.ok ? (
             <p className="mt-3 text-sm text-primary">
-              Lista válida: totais exatos, nenhum convite vazio, nenhum nome em branco e nenhuma
-              pessoa repetida dentro do mesmo convite.
+              Lista válida: nenhum convite vazio, nenhum nome em branco e nenhuma pessoa repetida dentro do mesmo convite.
             </p>
           ) : (
             <div
@@ -208,12 +205,7 @@ function ImportPage() {
                   label="Total após importar"
                   value={`${plan.projected.guests} / ${plan.projected.invitations}`}
                   hint="pessoas / convites"
-                  tone={
-                    plan.projected.guests === EXPECTED_GUESTS &&
-                    plan.projected.invitations === EXPECTED_INVITATIONS
-                      ? "olive"
-                      : "terracotta"
-                  }
+                  tone="olive"
                 />
               </div>
 
@@ -308,8 +300,7 @@ function ImportPage() {
           </h2>
           {!plan ? null : !validation.ok ? (
             <p className="text-sm text-destructive">
-              A importação está bloqueada até a lista ter exatamente {EXPECTED_INVITATIONS} convites
-              e {EXPECTED_GUESTS} pessoas, sem erros.
+              A importação está bloqueada enquanto houver erros na estrutura da lista. Não existe limite fixo de convidados ou convites.
             </p>
           ) : planChangeCount(plan) === 0 ? (
             <p className="rounded-md border border-primary/25 bg-olive-soft p-4 text-sm text-primary">
