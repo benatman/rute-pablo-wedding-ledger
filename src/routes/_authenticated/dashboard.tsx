@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, CalendarDays, CheckCircle2, CircleDashed, Clock3, Gift, Sparkles, Users, Wallet } from "lucide-react";
+import { ArrowUpRight, CalendarDays, CheckCircle2, CircleDashed, Clock3, Gift, Users, Wallet } from "lucide-react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 import { ErrorBlock, LoadingBlock } from "@/components/panel/ui";
@@ -50,13 +50,12 @@ function DashboardPage() {
     return () => window.clearInterval(timer);
   }, []);
   return <>
-    <div className="mb-8 flex flex-col gap-7">
-      <div className="animate-page-in">
-        <div className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.24em] text-gold-foreground"><Sparkles size={13}/> Wedding intelligence / 01</div>
-        <h1 className="max-w-3xl font-serif text-4xl leading-[1.02] tracking-tight text-foreground sm:text-5xl xl:text-[58px]">Cada detalhe, <span className="italic text-primary">em perfeita</span> harmonia.</h1>
-        <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground">A central de comando de Rute & Pablo. Acompanhe confirmações, convidados e a evolução dos preparativos em um só lugar.</p>
+    <div className="mx-auto mb-10 flex w-full max-w-[1200px] flex-col gap-8">
+      <div className="animate-page-in space-y-4">
+        <h1 className="max-w-5xl font-serif text-4xl leading-[1.08] tracking-tight text-foreground sm:text-5xl xl:text-[58px]">Cada detalhe, <span className="italic text-primary">em perfeita</span> harmonia.</h1>
+        <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">A central de comando de Rute & Pablo. Acompanhe confirmações, convidados e a evolução dos preparativos em um só lugar.</p>
       </div>
-      <div className="future-card future-grid shimmer-line animate-rise relative mx-auto w-full max-w-[720px] rounded-[28px] px-6 py-8 text-center sm:px-10" style={{animationDelay:"120ms"}}>
+      <div className="future-card future-grid shimmer-line animate-rise relative w-full rounded-[28px] px-6 py-8 text-center sm:px-10" style={{animationDelay:"120ms"}}>
         <div className="relative z-10 flex items-center justify-center gap-2"><CalendarDays size={17} className="text-primary"/><span className="text-[10px] font-bold tracking-[.22em] text-gold-foreground">CONTAGEM REGRESSIVA</span></div>
         <div className="relative z-10 mx-auto mt-7 grid max-w-[600px] grid-cols-4 gap-2 sm:gap-5">
           {[{value:countdown.days,label:"dias"},{value:countdown.hours,label:"horas"},{value:countdown.minutes,label:"minutos"},{value:countdown.seconds,label:"segundos"}].map((item)=><div key={item.label} className="flex min-w-0 flex-col items-center">
@@ -64,7 +63,7 @@ function DashboardPage() {
             <span className="mt-3 text-[9px] font-semibold uppercase tracking-[.16em] text-muted-foreground sm:text-[10px]">{item.label}</span>
           </div>)}
         </div>
-        <p className="relative z-10 mt-8 text-[10px] font-semibold tracking-[.16em] text-primary">21 MAI 2027 <span className="mx-1 text-gold">✦</span> VALE VERDE</p>
+        <p className="relative z-10 mt-8 text-[11px] font-semibold tracking-[.18em] text-primary">21.05.2027</p>
       </div>
     </div>
 
