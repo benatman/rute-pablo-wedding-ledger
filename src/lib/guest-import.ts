@@ -1,3 +1,7 @@
+/** Totais históricos exibidos apenas como referência; não limitam a importação. */
+export const EXPECTED_GUESTS = 134;
+export const EXPECTED_INVITATIONS = 49;
+
 
 export type ImportMember = {
   full_name: string;
