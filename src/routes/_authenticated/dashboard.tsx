@@ -3,7 +3,6 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { ErrorBlock, LoadingBlock, PageHeader, StatCard } from "@/components/panel/ui";
 import { formatCents, formatPercent } from "@/lib/format";
-import { EXPECTED_GUESTS, EXPECTED_INVITATIONS } from "@/lib/guest-import";
 import { dashboardStatsQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -27,19 +26,6 @@ function DashboardPage() {
         <ErrorBlock error={stats.error} />
       ) : (
         <div className="grid gap-10">
-          {stats.data.guests_total === 0 ? (
-            <div className="rounded-md border border-gold/50 bg-gold-soft p-4 text-sm text-gold-foreground">
-              <strong>Lista de convidados ainda não importada.</strong> Aguardando o PDF oficial com{" "}
-              {EXPECTED_GUESTS} pessoas em {EXPECTED_INVITATIONS} convites.
-            </div>
-          ) : stats.data.guests_total !== EXPECTED_GUESTS ||
-            stats.data.invitations_total !== EXPECTED_INVITATIONS ? (
-            <div role="alert" className="rounded-md border border-destructive/30 bg-terracotta-soft p-4 text-sm text-destructive">
-              A lista tem {stats.data.guests_total} pessoas em {stats.data.invitations_total} convites;
-              o esperado são {EXPECTED_GUESTS} em {EXPECTED_INVITATIONS}.
-            </div>
-          ) : null}
-
           <section aria-labelledby="rsvp-heading">
             <div className="mb-4 flex items-baseline justify-between gap-4">
               <h2 id="rsvp-heading" className="text-2xl">Convidados e confirmações</h2>
