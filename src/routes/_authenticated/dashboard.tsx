@@ -6,7 +6,6 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 import { ErrorBlock, LoadingBlock } from "@/components/panel/ui";
 import { formatCents, formatPercent } from "@/lib/format";
-import { EXPECTED_GUESTS, EXPECTED_INVITATIONS } from "@/lib/guest-import";
 import { dashboardStatsQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
@@ -68,7 +67,7 @@ function DashboardPage() {
     </div>
 
     {stats.isPending?<LoadingBlock label="Sincronizando indicadores do casamento…"/>:stats.isError?<ErrorBlock error={stats.error}/>:<>
-      {stats.data.guests_total===0?<div role="alert" className="mb-6 rounded-2xl border border-gold/40 bg-gold-soft p-4 text-sm text-gold-foreground">A lista de convidados ainda não foi importada. Aguardando {EXPECTED_GUESTS} pessoas em {EXPECTED_INVITATIONS} convites.</div>:stats.data.guests_total!==EXPECTED_GUESTS||stats.data.invitations_total!==EXPECTED_INVITATIONS?<div role="alert" className="mb-6 rounded-2xl border border-destructive/30 bg-rose-50 p-4 text-sm text-destructive">A lista contém {stats.data.guests_total} pessoas em {stats.data.invitations_total} convites. O esperado é {EXPECTED_GUESTS} pessoas em {EXPECTED_INVITATIONS} convites.</div>:null}
+      {stats.data.guests_total===0?<div className="mb-6 rounded-2xl border border-gold/40 bg-gold-soft p-4 text-sm text-gold-foreground">A lista de convidados ainda está vazia. Você pode cadastrar convites e pessoas a qualquer momento.</div>:null}
 
       <div className="mb-8 grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
         <Metric label="Convidados cadastrados" value={String(stats.data.guests_total)} hint={`${stats.data.invitations_total} convites familiares registrados`} icon={Users} delay={40}/>
