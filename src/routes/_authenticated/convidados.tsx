@@ -38,7 +38,7 @@ import {
   toLocalInput,
 } from "@/lib/format";
 import { EXPECTED_GUESTS, EXPECTED_INVITATIONS } from "@/lib/guest-import";
-import { guestsQuery } from "@/lib/queries";
+import { guestsQuery, invitationsQuery } from "@/lib/queries";
 
 type Search = { q?: string; status?: RsvpStatus; grupo?: string; mesa?: string; categoria?: string };
 
@@ -77,6 +77,8 @@ function GuestsPage() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const guests = useQuery(guestsQuery);
+  const invitations = useQuery(invitationsQuery);
+  const [addingGuest, setAddingGuest] = useState(false);
   const [selected, setSelected] = useState<{ invitationId: string; guestId: string | null } | null>(
     null,
   );
@@ -156,6 +158,7 @@ function GuestsPage() {
         description="Uma linha por pessoa. O grupo e a mesa aparecem em todas as linhas para diferenciar homônimos de famílias diferentes."
         actions={
           <div className="flex flex-wrap gap-2">
+            <Button onClick={() => setAddingGuest(true)}>Adicionar convidado</Button>
             <GuestImportDialog />
             <Button variant="outline" onClick={exportCsv} disabled={filtered.length === 0}>
               Exportar CSV
@@ -286,6 +289,13 @@ function GuestsPage() {
         </>
       )}
 
+      <Sheet open={addingGuest} onOpenChange={setAddingGuest}>
+        <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
+          <SheetHeader><SheetTitle>Adicionar convidado</SheetTitle><SheetDescription>Cadastre uma pessoa em um convite existente. O RSVP começa como pendente.</SheetDescription></SheetHeader>
+          {invitations.data ? <AddGuestForm invitations={invitations.data} onSaved={() => setAddingGuest(false)} /> : <LoadingBlock />}
+        </SheetContent>
+      </Sheet>
+
       <Sheet open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
         <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
           {selected ? (
@@ -382,6 +392,21 @@ function GuestForm({ guest }: { guest: GuestWithInvitation }) {
   const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
 
+  const remove = useMutation({
+    mutationFn: async () => {
+      if (!window.confirm(`Excluir ${guest.full_name}? Essa ação remove o cadastro e o histórico de RSVP desta pessoa.`)) return false;
+      const { error } = await supabase.from("guests").delete().eq("id", guest.id);
+      if (error) throw error;
+      return true;
+    },
+    onSuccess: async (deleted) => {
+      if (!deleted) return;
+      await invalidate();
+      toast.success("Convidado excluído.");
+    },
+    onError: (e) => toast.error(e instanceof Error ? e.message : "Não foi possível excluir."),
+  });
+
   const save = useMutation({
     mutationFn: async () => {
       const name = form.full_name.trim();
@@ -455,6 +480,39 @@ function GuestForm({ guest }: { guest: GuestWithInvitation }) {
       </Button>
     </form>
   );
+}
+
+
+function AddGuestForm({ invitations, onSaved }: { invitations: Invitation[]; onSaved: () => void }) {
+  const invalidate = useInvalidateGuests();
+  const [invitationId, setInvitationId] = useState(invitations[0]?.id ?? "");
+  const [name, setName] = useState("");
+  const [category, setCategory] = useState("");
+  const [table, setTable] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    if (!name.trim() || !invitationId) return toast.error("Informe o nome e selecione um convite.");
+    setBusy(true);
+    try {
+      const { data: existing, error: readError } = await supabase.from("guests").select("position").eq("invitation_id", invitationId);
+      if (readError) throw readError;
+      const position = Math.max(0, ...(existing ?? []).map((g) => g.position)) + 1;
+      const { error } = await supabase.from("guests").insert({ invitation_id: invitationId, position, full_name: name.trim(), category: emptyToNull(category), table_label: emptyToNull(table), rsvp_status: "pending" });
+      if (error) throw error;
+      await invalidate();
+      toast.success("Convidado cadastrado como pendente.");
+      onSaved();
+    } catch (error) { toast.error(error instanceof Error ? error.message : "Não foi possível cadastrar o convidado."); }
+    finally { setBusy(false); }
+  }
+  return <form onSubmit={submit} className="mt-6 grid gap-4 px-4">
+    <Field label="Convite / grupo" htmlFor="new-invitation"><NativeSelect id="new-invitation" value={invitationId} onChange={(e) => setInvitationId(e.target.value)}>{invitations.map((i) => <option key={i.id} value={i.id}>{i.number}. {i.group_name}</option>)}</NativeSelect></Field>
+    <Field label="Nome completo" htmlFor="new-name"><Input id="new-name" value={name} maxLength={200} onChange={(e) => setName(e.target.value)} /></Field>
+    <Field label="Categoria (opcional)" htmlFor="new-category"><Input id="new-category" value={category} maxLength={80} onChange={(e) => setCategory(e.target.value)} /></Field>
+    <Field label="Mesa (opcional)" htmlFor="new-table"><Input id="new-table" value={table} maxLength={60} onChange={(e) => setTable(e.target.value)} /></Field>
+    <Button type="submit" disabled={busy || !invitations.length}>{busy ? "Salvando…" : "Cadastrar convidado"}</Button>
+  </form>;
 }
 
 function InvitationForm({ invitation }: { invitation: Invitation }) {
