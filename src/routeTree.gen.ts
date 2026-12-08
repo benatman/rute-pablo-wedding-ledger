@@ -12,14 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthenticatedConvidadosRouteImport } from './routes/_authenticated/convidados'
-import { Route as AuthenticatedConfirmacoesRouteImport } from './routes/_authenticated/confirmacoes'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
-import { Route as AuthenticatedConfiguracoesRouteImport } from './routes/_authenticated/configuracoes'
-import { Route as AuthenticatedRelatoriosRouteImport } from './routes/_authenticated/relatorios'
-import { Route as AuthenticatedFinanceiroRouteImport } from './routes/_authenticated/financeiro'
-import { Route as AuthenticatedPresentesRouteImport } from './routes/_authenticated/presentes'
-import { Route as AuthenticatedMesasSetoresRouteImport } from './routes/_authenticated/mesas-setores'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedImportacaoRouteImport } from './routes/_authenticated/importacao'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
 import { Route as ApiPublicInfinitepayCheckoutRouteImport } from './routes/api/public/infinitepay/checkout'
 import { Route as ApiPublicInfinitepayWebhookRouteImport } from './routes/api/public/infinitepay/webhook'
 
@@ -37,44 +32,19 @@ const AuthenticatedConvidadosRoute = AuthenticatedConvidadosRouteImport.update({
   path: '/convidados',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedConfirmacoesRoute = AuthenticatedConfirmacoesRouteImport.update({
-  id: '/confirmacoes',
-  path: '/confirmacoes',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedMesasSetoresRoute = AuthenticatedMesasSetoresRouteImport.update({
-  id: '/mesas-setores',
-  path: '/mesas-setores',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedPresentesRoute = AuthenticatedPresentesRouteImport.update({
-  id: '/presentes',
-  path: '/presentes',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedFinanceiroRoute = AuthenticatedFinanceiroRouteImport.update({
-  id: '/financeiro',
-  path: '/financeiro',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedRelatoriosRoute = AuthenticatedRelatoriosRouteImport.update({
-  id: '/relatorios',
-  path: '/relatorios',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
-const AuthenticatedConfiguracoesRoute = AuthenticatedConfiguracoesRouteImport.update({
-  id: '/configuracoes',
-  path: '/configuracoes',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
+const AuthenticatedImportacaoRoute = AuthenticatedImportacaoRouteImport.update({
+  id: '/importacao',
+  path: '/importacao',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicInfinitepayCheckoutRoute =
@@ -92,96 +62,159 @@ const ApiPublicInfinitepayWebhookRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/confirmacoes': typeof AuthenticatedConfirmacoesRoute
   '/convidados': typeof AuthenticatedConvidadosRoute
-  '/mesas-setores': typeof AuthenticatedMesasSetoresRoute
-  '/presentes': typeof AuthenticatedPresentesRoute
-  '/financeiro': typeof AuthenticatedFinanceiroRoute
-  '/relatorios': typeof AuthenticatedRelatoriosRoute
-  '/configuracoes': typeof AuthenticatedConfiguracoesRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/reset-password': typeof ResetPasswordRoute
+  '/importacao': typeof AuthenticatedImportacaoRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/infinitepay/checkout': typeof ApiPublicInfinitepayCheckoutRoute
   '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
 }
-export interface FileRoutesByTo extends FileRoutesByFullPath {}
+export interface FileRoutesByTo {
+  '/': typeof IndexRoute
+  '/convidados': typeof AuthenticatedConvidadosRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/importacao': typeof AuthenticatedImportacaoRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/infinitepay/checkout': typeof ApiPublicInfinitepayCheckoutRoute
+  '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
+}
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
-  '/_authenticated/confirmacoes': typeof AuthenticatedConfirmacoesRoute
   '/_authenticated/convidados': typeof AuthenticatedConvidadosRoute
-  '/_authenticated/mesas-setores': typeof AuthenticatedMesasSetoresRoute
-  '/_authenticated/presentes': typeof AuthenticatedPresentesRoute
-  '/_authenticated/financeiro': typeof AuthenticatedFinanceiroRoute
-  '/_authenticated/relatorios': typeof AuthenticatedRelatoriosRoute
-  '/_authenticated/configuracoes': typeof AuthenticatedConfiguracoesRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
-  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/importacao': typeof AuthenticatedImportacaoRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/public/infinitepay/checkout': typeof ApiPublicInfinitepayCheckoutRoute
   '/api/public/infinitepay/webhook': typeof ApiPublicInfinitepayWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: keyof FileRoutesByFullPath
+  fullPaths:
+    | '/'
+    | '/convidados'
+    | '/dashboard'
+    | '/importacao'
+    | '/api/auth/$'
+    | '/api/public/infinitepay/checkout'
+    | '/api/public/infinitepay/webhook'
   fileRoutesByTo: FileRoutesByTo
-  to: keyof FileRoutesByTo
-  id: keyof FileRoutesById
+  to:
+    | '/'
+    | '/convidados'
+    | '/dashboard'
+    | '/importacao'
+    | '/api/auth/$'
+    | '/api/public/infinitepay/checkout'
+    | '/api/public/infinitepay/webhook'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/_authenticated/convidados'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/importacao'
+    | '/api/auth/$'
+    | '/api/public/infinitepay/checkout'
+    | '/api/public/infinitepay/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
-  ResetPasswordRoute: typeof ResetPasswordRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiPublicInfinitepayCheckoutRoute: typeof ApiPublicInfinitepayCheckoutRoute
   ApiPublicInfinitepayWebhookRoute: typeof ApiPublicInfinitepayWebhookRoute
 }
+
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': { id: '/'; path: '/'; fullPath: '/'; preLoaderRoute: typeof IndexRouteImport; parentRoute: typeof rootRouteImport }
-    '/_authenticated': { id: '/_authenticated'; path: ''; fullPath: '/'; preLoaderRoute: typeof AuthenticatedRouteRouteImport; parentRoute: typeof rootRouteImport }
-    '/_authenticated/confirmacoes': { id: '/_authenticated/confirmacoes'; path: '/confirmacoes'; fullPath: '/confirmacoes'; preLoaderRoute: typeof AuthenticatedConfirmacoesRouteImport; parentRoute: typeof AuthenticatedRouteRoute }
-    '/_authenticated/convidados': { id: '/_authenticated/convidados'; path: '/convidados'; fullPath: '/convidados'; preLoaderRoute: typeof AuthenticatedConvidadosRouteImport; parentRoute: typeof AuthenticatedRouteRoute }
-    '/_authenticated/mesas-setores': { id: '/_authenticated/mesas-setores'; path: '/mesas-setores'; fullPath: '/mesas-setores'; preLoaderRoute: typeof AuthenticatedMesasSetoresRouteImport; parentRoute: typeof AuthenticatedRouteRoute }
-    '/_authenticated/presentes': { id: '/_authenticated/presentes'; path: '/presentes'; fullPath: '/presentes'; preLoaderRoute: typeof AuthenticatedPresentesRouteImport; parentRoute: typeof AuthenticatedRouteRoute }
-    '/_authenticated/financeiro': { id: '/_authenticated/financeiro'; path: '/financeiro'; fullPath: '/financeiro'; preLoaderRoute: typeof AuthenticatedFinanceiroRouteImport; parentRoute: typeof AuthenticatedRouteRoute }
-    '/_authenticated/relatorios': { id: '/_authenticated/relatorios'; path: '/relatorios'; fullPath: '/relatorios'; preLoaderRoute: typeof AuthenticatedRelatoriosRouteImport; parentRoute: typeof AuthenticatedRouteRoute }
-    '/_authenticated/configuracoes': { id: '/_authenticated/configuracoes'; path: '/configuracoes'; fullPath: '/configuracoes'; preLoaderRoute: typeof AuthenticatedConfiguracoesRouteImport; parentRoute: typeof AuthenticatedRouteRoute }
-    '/_authenticated/dashboard': { id: '/_authenticated/dashboard'; path: '/dashboard'; fullPath: '/dashboard'; preLoaderRoute: typeof AuthenticatedDashboardRouteImport; parentRoute: typeof AuthenticatedRouteRoute }
-    '/reset-password': { id: '/reset-password'; path: '/reset-password'; fullPath: '/reset-password'; preLoaderRoute: typeof ResetPasswordRouteImport; parentRoute: typeof rootRouteImport }
-    '/api/public/infinitepay/checkout': { id: '/api/public/infinitepay/checkout'; path: '/api/public/infinitepay/checkout'; fullPath: '/api/public/infinitepay/checkout'; preLoaderRoute: typeof ApiPublicInfinitepayCheckoutRouteImport; parentRoute: typeof rootRouteImport }
-    '/api/public/infinitepay/webhook': { id: '/api/public/infinitepay/webhook'; path: '/api/public/infinitepay/webhook'; fullPath: '/api/public/infinitepay/webhook'; preLoaderRoute: typeof ApiPublicInfinitepayWebhookRouteImport; parentRoute: typeof rootRouteImport }
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/convidados': {
+      id: '/_authenticated/convidados'
+      path: '/convidados'
+      fullPath: '/convidados'
+      preLoaderRoute: typeof AuthenticatedConvidadosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/importacao': {
+      id: '/_authenticated/importacao'
+      path: '/importacao'
+      fullPath: '/importacao'
+      preLoaderRoute: typeof AuthenticatedImportacaoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/infinitepay/checkout': {
+      id: '/api/public/infinitepay/checkout'
+      path: '/api/public/infinitepay/checkout'
+      fullPath: '/api/public/infinitepay/checkout'
+      preLoaderRoute: typeof ApiPublicInfinitepayCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/infinitepay/webhook': {
+      id: '/api/public/infinitepay/webhook'
+      path: '/api/public/infinitepay/webhook'
+      fullPath: '/api/public/infinitepay/webhook'
+      preLoaderRoute: typeof ApiPublicInfinitepayWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
 interface AuthenticatedRouteRouteChildren {
-  AuthenticatedConfirmacoesRoute: typeof AuthenticatedConfirmacoesRoute
   AuthenticatedConvidadosRoute: typeof AuthenticatedConvidadosRoute
-  AuthenticatedMesasSetoresRoute: typeof AuthenticatedMesasSetoresRoute
-  AuthenticatedPresentesRoute: typeof AuthenticatedPresentesRoute
-  AuthenticatedFinanceiroRoute: typeof AuthenticatedFinanceiroRoute
-  AuthenticatedRelatoriosRoute: typeof AuthenticatedRelatoriosRoute
-  AuthenticatedConfiguracoesRoute: typeof AuthenticatedConfiguracoesRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedImportacaoRoute: typeof AuthenticatedImportacaoRoute
 }
+
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
-  AuthenticatedConfirmacoesRoute,
-  AuthenticatedConvidadosRoute,
-  AuthenticatedMesasSetoresRoute,
-  AuthenticatedPresentesRoute,
-  AuthenticatedFinanceiroRoute,
-  AuthenticatedRelatoriosRoute,
-  AuthenticatedConfiguracoesRoute,
-  AuthenticatedDashboardRoute,
+  AuthenticatedConvidadosRoute: AuthenticatedConvidadosRoute,
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedImportacaoRoute: AuthenticatedImportacaoRoute,
 }
-const AuthenticatedRouteRouteWithChildren = AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute,
+  IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
-  ResetPasswordRoute,
-  ApiPublicInfinitepayCheckoutRoute,
-  ApiPublicInfinitepayWebhookRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiPublicInfinitepayCheckoutRoute: ApiPublicInfinitepayCheckoutRoute,
+  ApiPublicInfinitepayWebhookRoute: ApiPublicInfinitepayWebhookRoute,
 }
-export const routeTree = rootRouteImport._addFileChildren(rootRouteChildren)._addFileTypes<FileRouteTypes>()
+export const routeTree = rootRouteImport
+  ._addFileChildren(rootRouteChildren)
+  ._addFileTypes<FileRouteTypes>()
+
 import type { getRouter } from './router.tsx'
 import type { startInstance } from './start.ts'
 declare module '@tanstack/react-start' {
