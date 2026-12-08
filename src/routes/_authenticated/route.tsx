@@ -86,7 +86,6 @@ function PanelLayout() {
       <main className="mx-auto min-h-[calc(100vh-76px)] max-w-[1600px] px-4 py-7 sm:px-7 sm:py-9 xl:px-10">
         {access.isPending?<LoadingBlock label="Validando permissões de acesso…"/>:access.isError?<ErrorBlock error={access.error}/>:access.data?<div className="animate-page-in"><Outlet/></div>:<div className="mx-auto max-w-xl rounded-3xl border bg-card p-9 text-center shadow-sm"><ShieldCheck className="mx-auto mb-4 text-gold" size={34}/><h1 className="text-4xl text-foreground">Acesso pendente</h1><div className="mx-auto my-5 h-px w-20 bg-gold"/><p className="text-sm leading-6 text-muted-foreground">Esta conta está conectada, mas ainda não foi autorizada como administradora. Somente as contas de Rute e Pablo têm acesso aos dados. Nenhuma informação é exibida até a autorização.</p></div>}
       </main>
-      <footer className="border-t border-border/70 px-4 py-5 text-center text-[10px] tracking-[.12em] text-muted-foreground lg:ml-0">RP · WEDDING COMMAND CENTER <span className="mx-2 text-gold">✦</span> PRIVATE ACCESS</footer>
     </div>
   </div>;
 }
