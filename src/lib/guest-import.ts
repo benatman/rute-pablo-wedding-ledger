@@ -1,6 +1,3 @@
-/** Totais da lista oficial de convidados. A importação é recusada se não baterem. */
-export const EXPECTED_GUESTS = 134;
-export const EXPECTED_INVITATIONS = 49;
 
 export type ImportMember = {
   full_name: string;
@@ -29,10 +26,7 @@ export type ImportValidation = {
  */
 export function validateGuestImport(
   data: readonly ImportInvitation[],
-  expected: { invitations: number; guests: number } = {
-    invitations: EXPECTED_INVITATIONS,
-    guests: EXPECTED_GUESTS,
-  },
+  expected?: { invitations: number; guests: number },
 ): ImportValidation {
   const errors: string[] = [];
   const numbers = new Set<number>();
@@ -62,10 +56,10 @@ export function validateGuestImport(
     }
   }
 
-  if (data.length !== expected.invitations) {
+  if (expected && data.length !== expected.invitations) {
     errors.push(`Esperados ${expected.invitations} convites, encontrados ${data.length}`);
   }
-  if (guests !== expected.guests) {
+  if (expected && guests !== expected.guests) {
     errors.push(`Esperadas ${expected.guests} pessoas, encontradas ${guests}`);
   }
   return { ok: errors.length === 0, invitations: data.length, guests, errors };
