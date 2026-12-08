@@ -1,90 +1,75 @@
-import { useQuery } from "@tanstack/react-query";
-import { Link, createFileRoute } from "@tanstack/react-router";
-
-import { ErrorBlock, LoadingBlock, PageHeader, StatCard } from "@/components/panel/ui";
-import { formatCents, formatPercent } from "@/lib/format";
-import { dashboardStatsQuery } from "@/lib/queries";
+import { useEffect, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { CalendarDays } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: "Visão geral — Painel dos Noivos" }] }),
   component: DashboardPage,
 });
 
+const weddingTimestamp = new Date("2027-05-21T17:00:00-03:00").getTime();
+
+function getCountdown() {
+  const remaining = Math.max(0, weddingTimestamp - Date.now());
+  return {
+    days: Math.floor(remaining / 86400000),
+    hours: Math.floor((remaining % 86400000) / 3600000),
+    minutes: Math.floor((remaining % 3600000) / 60000),
+    seconds: Math.floor((remaining % 60000) / 1000),
+  };
+}
+
 function DashboardPage() {
-  const stats = useQuery(dashboardStatsQuery);
+  const [countdown, setCountdown] = useState(getCountdown);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setCountdown(getCountdown()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const units = [
+    { value: countdown.days, label: "dias" },
+    { value: countdown.hours, label: "horas" },
+    { value: countdown.minutes, label: "minutos" },
+    { value: countdown.seconds, label: "segundos" },
+  ];
 
   return (
-    <>
-      <PageHeader
-        eyebrow="Visão geral"
-        title="O grande dia, em números"
-        description="Contadores calculados diretamente dos registros do painel. Somente pagamentos confirmados contam como recebidos."
-      />
-      {stats.isPending ? (
-        <LoadingBlock />
-      ) : stats.isError ? (
-        <ErrorBlock error={stats.error} />
-      ) : (
-        <div className="grid gap-10">
-          <section aria-labelledby="rsvp-heading">
-            <div className="mb-4 flex items-baseline justify-between gap-4">
-              <h2 id="rsvp-heading" className="text-2xl">Convidados e confirmações</h2>
-              <Link to="/convidados" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-                Ver convidados
-              </Link>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              <StatCard
-                label="Convidados"
-                value={String(stats.data.guests_total)}
-                hint={`${stats.data.invitations_total} convites familiares`}
-              />
-              <StatCard label="Confirmados" value={String(stats.data.confirmed)} tone="olive" />
-              <StatCard label="Pendentes" value={String(stats.data.pending)} tone="gold" />
-              <StatCard label="Recusas" value={String(stats.data.declined)} tone="terracotta" />
-              <StatCard
-                label="Taxa de resposta"
-                value={formatPercent(
-                  stats.data.guests_total === 0
-                    ? 0
-                    : (stats.data.confirmed + stats.data.declined) / stats.data.guests_total,
-                )}
-                hint="Confirmados + recusas sobre o total"
-              />
-            </div>
-          </section>
+    <section className="relative flex min-h-[calc(100vh-150px)] flex-col items-center justify-between overflow-hidden py-8 sm:py-10">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="absolute left-1/2 top-1/2 h-[min(76vw,680px)] w-[min(76vw,680px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-gold/15" />
+        <div className="absolute left-1/2 top-1/2 h-[min(60vw,520px)] w-[min(60vw,520px)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/10" />
+        <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
+      </div>
 
-          <section aria-labelledby="money-heading">
-            <div className="mb-4 flex items-baseline justify-between gap-4">
-              <h2 id="money-heading" className="text-2xl">Presentes e recebimentos</h2>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <StatCard
-                label="Total efetivamente recebido"
-                value={formatCents(stats.data.received_cents)}
-                hint={`${stats.data.payments_paid} pagamentos confirmados`}
-                tone="olive"
-              />
-              <StatCard
-                label="Presentes pagos"
-                value={String(stats.data.gifts_paid)}
-                hint={`${stats.data.gifts_total} presentes no catálogo`}
-              />
-              <StatCard
-                label="Em revisão manual"
-                value={formatCents(stats.data.manual_review_cents)}
-                hint={`${stats.data.manual_review_count} lançamentos — não contam como receita`}
-                tone="gold"
-              />
-              <StatCard
-                label="Pendentes"
-                value={formatCents(stats.data.pending_cents)}
-                hint={`${stats.data.pending_count} cobranças — não contam como receita`}
-              />
-            </div>
-          </section>
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center text-center">
+        <div className="mb-8 flex items-center justify-center gap-2 text-gold-foreground">
+          <CalendarDays size={16} strokeWidth={1.5} />
+          <span className="text-[10px] font-semibold uppercase tracking-[.28em]">Contagem regressiva</span>
         </div>
-      )}
-    </>
+
+        <div className="future-card shimmer-line animate-rise relative rounded-[30px] border border-gold/20 bg-white/75 px-5 py-9 shadow-[0_24px_80px_-48px_rgba(82,107,80,.35)] backdrop-blur-xl sm:px-12 sm:py-12">
+          <div className="grid grid-cols-4 gap-3 sm:gap-8">
+            {units.map((unit) => (
+              <div key={unit.label} className="flex min-w-0 flex-col items-center">
+                <span className="font-serif text-4xl leading-none tracking-tight text-foreground tabular-nums sm:text-6xl lg:text-7xl">
+                  {String(unit.value).padStart(2, "0")}
+                </span>
+                <span className="mt-3 text-[9px] font-semibold uppercase tracking-[.16em] text-muted-foreground sm:text-[10px]">
+                  {unit.label}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="mx-auto mt-8 h-px max-w-[320px] bg-gradient-to-r from-transparent via-gold/60 to-transparent" />
+          <p className="mt-5 text-[10px] font-medium uppercase tracking-[.24em] text-primary">21 · 05 · 2027 às 17h</p>
+        </div>
+      </div>
+
+      <footer className="relative z-10 pt-8 text-center">
+        <p className="font-serif text-2xl tracking-wide text-foreground">Rute &amp; Pablo</p>
+        <p className="mt-2 text-[10px] font-semibold tracking-[.24em] text-gold-foreground">21.05.2027</p>
+      </footer>
+    </section>
   );
 }
