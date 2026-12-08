@@ -41,14 +41,14 @@ function imported(data: readonly ImportInvitation[]) {
 
 describe("lista oficial de convidados", () => {
   it("tem exatamente 49 convites e 134 pessoas", () => {
-    const v = validateGuestImport(OFFICIAL_GUEST_LIST);
+    const v = validateGuestImport(OFFICIAL_GUEST_LIST, { invitations: 49, guests: 134 });
     expect(v.errors).toEqual([]);
     expect(v.invitations).toBe(49);
     expect(v.guests).toBe(134);
   });
 
   it("recusa a lista quando os totais não batem", () => {
-    const v = validateGuestImport(OFFICIAL_GUEST_LIST.slice(1));
+    const v = validateGuestImport(OFFICIAL_GUEST_LIST.slice(1), { invitations: 49, guests: 134 });
     expect(v.ok).toBe(false);
     expect(v.errors).toContain("Esperados 49 convites, encontrados 48");
     expect(v.errors).toContain("Esperadas 134 pessoas, encontradas 132");
