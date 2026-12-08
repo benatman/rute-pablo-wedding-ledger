@@ -54,7 +54,11 @@ export const giftCategoriesQuery = queryOptions({
 export const giftsQuery = queryOptions({
   queryKey: ["gifts"],
   queryFn: async (): Promise<Gift[]> => {
-    const { data, error } = await supabase.from("gifts").select("*").order("name");
+    const { data, error } = await supabase
+      .from("gifts")
+      .select("*")
+      .eq("is_available", true)
+      .order("name");
     if (error) throw error;
     return data;
   },
