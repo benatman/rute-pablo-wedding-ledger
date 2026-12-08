@@ -14,7 +14,8 @@ export const Route = createFileRoute("/_authenticated")({ component: PanelLayout
 
 const NAV = [
   { to: "/dashboard", label: "Visão geral", detail: "Central de comando", icon: LayoutDashboard },
-  { to: "/convidados", label: "Convidados", detail: "Lista e confirmações", icon: Users },
+  { to: "/convidados", label: "Cadastro de convidados", detail: "Lista e confirmações", icon: Users },
+  { to: "/importacao", label: "Importação", detail: "Importar e revisar a lista", icon: ArrowUpRight },
 ] as const;
 
 const WORKSPACE = [
@@ -63,10 +64,11 @@ function PanelLayout() {
         <span className="grid size-14 shrink-0 place-items-center rounded-full border border-gold/40 bg-white/80 p-1 shadow-sm"><img src="/brand/rp-monogram.svg" alt="Monograma Rute e Pablo" className="h-full w-full object-contain" /></span>
         <span><span className="block font-serif text-xl leading-none text-foreground">Rute & Pablo</span><span className="mt-1 block text-[9px] font-bold uppercase tracking-[.24em] text-gold-foreground">Wedding command</span></span>
       </Link>
-      <div className="mb-3 shrink-0 px-3 text-[9px] font-bold uppercase tracking-[.24em] text-muted-foreground">Workspace</div>
+      <div className="mb-3 shrink-0 px-3 text-[9px] font-bold uppercase tracking-[.24em] text-muted-foreground">Espaço de trabalho</div>
       <nav aria-label="Navegação principal" className="workspace-scroll min-h-0 min-w-0 flex-1 grid content-start gap-1 overflow-x-hidden overflow-y-auto overscroll-y-contain pr-1 pb-4 scroll-smooth">
         {NAV.map(item=>{const active=location.pathname===item.to;const Icon=item.icon;return <Link key={item.to} to={item.to} onClick={()=>setMobileNav(false)} className={`group relative flex items-center gap-3 rounded-2xl px-3 py-3.5 transition-all duration-300 ${active?"bg-primary text-primary-foreground shadow-[0_12px_30px_-16px_var(--primary)]":"text-muted-foreground hover:translate-x-1 hover:bg-white/70 hover:text-foreground"}`}><Icon size={18}/><span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{item.label}</span><span className={`mt-0.5 block text-[10px] ${active?"text-primary-foreground/70":"text-muted-foreground"}`}>{item.detail}</span></span>{active&&<ChevronRight size={15}/>}</Link>})}
-        <div className="my-2 border-t border-sidebar-border/70" />
+        <div className="my-3 border-t border-sidebar-border/70" />
+        <div className="mb-2 shrink-0 px-3 text-[9px] font-bold uppercase tracking-[.24em] text-muted-foreground">Organização</div>
         {WORKSPACE.map(item=>{const Icon=item.icon;return ("to" in item && item.to)?<Link key={item.label} to={item.to} onClick={()=>setMobileNav(false)} className={`group flex min-w-0 w-full items-start gap-3 rounded-2xl px-3 py-3.5 text-left transition-all duration-300 hover:translate-x-1 hover:bg-white/70 hover:text-foreground active:scale-[.985] ${location.pathname===("to" in item && item.to)?"bg-primary/10 text-primary":"text-muted-foreground"}`}><Icon size={18} className="mt-0.5 shrink-0"/><span className="min-w-0 flex-1"><span className="block whitespace-normal break-words text-[13px] font-semibold leading-5">{item.label}</span><span className="mt-0.5 block whitespace-normal break-words text-[10px] leading-4">{item.detail}</span></span></Link>:null})}
       </nav>
       <div className="mt-3 shrink-0 flex items-center gap-2 px-2 pb-1 text-[10px] text-muted-foreground"><span className="size-1.5 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]"/> Sistema operacional</div>
