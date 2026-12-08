@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { CalendarDays, CheckCircle2, CircleDashed, Clock3, Gift, Sparkles, Users, Wallet } from "lucide-react";
+import { ArrowUpRight, CalendarDays, CheckCircle2, CircleDashed, Clock3, Gift, Sparkles, Users, Wallet } from "lucide-react";
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 import { ErrorBlock, LoadingBlock } from "@/components/panel/ui";
