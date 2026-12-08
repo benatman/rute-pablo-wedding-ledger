@@ -4,7 +4,6 @@ import { ShieldCheck, Mail, LockKeyhole, Database } from "lucide-react";
 
 import { PageHeader, LoadingBlock, ErrorBlock } from "@/components/panel/ui";
 import { adminAccountsQuery } from "@/lib/queries";
-import { useRouter } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -16,8 +15,6 @@ export const Route = createFileRoute("/_authenticated/configuracoes")({
 
 function SettingsPage(){
  const accounts=useQuery(adminAccountsQuery);
- const router=useRouter();
- const {data:{user}}=supabase.auth.getUser?{data:{user:null}}:{data:{user:null}};
  const reset=async()=>{
   const {data}=await supabase.auth.getSession();
   const email=data.session?.user.email;
