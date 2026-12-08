@@ -312,6 +312,7 @@ export type Database = {
       payments: {
         Row: {
           amount_cents: number
+          is_test: boolean
           canceled_at: string | null
           capture_method: string | null
           checkout_url: string | null
@@ -346,6 +347,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           amount_cents: number
+          is_test: boolean
           canceled_at?: string | null
           capture_method?: string | null
           checkout_url?: string | null
@@ -379,6 +381,7 @@ export type Database = {
         }
         Update: {
           amount_cents?: number
+          is_test?: boolean
           canceled_at?: string | null
           capture_method?: string | null
           checkout_url?: string | null
