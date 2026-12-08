@@ -43,7 +43,6 @@ import {
   toCsv,
   toLocalInput,
 } from "@/lib/format";
-import { EXPECTED_GUESTS, EXPECTED_INVITATIONS } from "@/lib/guest-import";
 import { guestsQuery } from "@/lib/queries";
 
 type Search = { q?: string; status?: RsvpStatus; grupo?: string; mesa?: string; categoria?: string };
@@ -179,8 +178,7 @@ function GuestsPage() {
         <ErrorBlock error={guests.error} />
       ) : all.length === 0 ? (
         <EmptyState title="Lista de convidados ainda não importada">
-          Aguardando o PDF oficial. A importação só é aceita com exatamente {EXPECTED_GUESTS} pessoas
-          em {EXPECTED_INVITATIONS} convites, todos como pendentes.{" "}
+          Você pode cadastrar novos convidados e convites a qualquer momento. Para importar a lista oficial, use a opção abaixo.{" "}
           <Link to="/importacao" className="font-medium text-primary underline underline-offset-4">
             Abrir a importação
           </Link>
