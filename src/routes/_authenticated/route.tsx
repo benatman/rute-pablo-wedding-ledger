@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, Outlet, createFileRoute, useLocation, useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
-import { ArrowUpRight, Armchair, ChevronRight, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, UserPlus, Upload, Wallet, X } from "lucide-react";
+import { ArrowUpRight, Armchair, ChevronRight, Gift, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, UserPlus, Upload, Wallet, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ErrorBlock, LoadingBlock } from "@/components/panel/ui";
@@ -26,6 +26,7 @@ const WORKSPACE_NAV = [
   { to: "/dashboard", label: "Visão geral", detail: "Central de comando", icon: LayoutDashboard },
   { to: "/convidados", label: "Cadastro de convidados", detail: "Lista e confirmações", icon: UserPlus },
   { to: "/importacao", label: "Importação", detail: "Dados e atualização", icon: Upload },
+  { to: "/presentes", label: "Lista de presentes", detail: "Catálogo do site dos convidados", icon: Gift },
 ] as const;
 const ORGANIZATION_NAV = [
   { to: "/mesas", label: "Setorização de mesas", detail: "Distribuição dos convidados", icon: Armchair },
