@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedConvidadosRouteImport } from './routes/_authenticated/convidados'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedImportacaoRouteImport } from './routes/_authenticated/importacao'
+import { Route as AuthenticatedPresentesRouteImport } from './routes/_authenticated/presentes'
 import { Route as AuthenticatedMesasRouteImport } from './routes/_authenticated/mesas'
 import { Route as AuthenticatedFinanceiroRouteImport } from './routes/_authenticated/financeiro'
 import { Route as AuthenticatedConfiguracoesRouteImport } from './routes/_authenticated/configuracoes'
@@ -43,6 +44,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
 const AuthenticatedImportacaoRoute = AuthenticatedImportacaoRouteImport.update({
   id: '/importacao',
   path: '/importacao',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPresentesRoute = AuthenticatedPresentesRouteImport.update({
+  id: '/presentes',
+  path: '/presentes',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedMesasRoute = AuthenticatedMesasRouteImport.update({
@@ -83,6 +89,8 @@ export interface FileRoutesByFullPath {
   '/convidados': typeof AuthenticatedConvidadosRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/importacao': typeof AuthenticatedImportacaoRoute
+  '/presentes': typeof AuthenticatedPresentesRoute
+  '/presentes': typeof AuthenticatedPresentesRoute
   '/mesas': typeof AuthenticatedMesasRoute
   '/financeiro': typeof AuthenticatedFinanceiroRoute
   '/configuracoes': typeof AuthenticatedConfiguracoesRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/_authenticated/convidados': typeof AuthenticatedConvidadosRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/importacao': typeof AuthenticatedImportacaoRoute
+  '/_authenticated/presentes': typeof AuthenticatedPresentesRoute
   '/_authenticated/mesas': typeof AuthenticatedMesasRoute
   '/_authenticated/financeiro': typeof AuthenticatedFinanceiroRoute
   '/_authenticated/configuracoes': typeof AuthenticatedConfiguracoesRoute
@@ -244,6 +253,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedConvidadosRoute: typeof AuthenticatedConvidadosRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedImportacaoRoute: typeof AuthenticatedImportacaoRoute
+  AuthenticatedPresentesRoute: typeof AuthenticatedPresentesRoute
   AuthenticatedMesasRoute: typeof AuthenticatedMesasRoute
   AuthenticatedFinanceiroRoute: typeof AuthenticatedFinanceiroRoute
   AuthenticatedConfiguracoesRoute: typeof AuthenticatedConfiguracoesRoute
