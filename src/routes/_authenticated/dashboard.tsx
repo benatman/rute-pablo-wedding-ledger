@@ -50,14 +50,16 @@ function DashboardPage() {
   const sendEmailTest = async () => {
     setEmailTestState("sending");
     setEmailTestMessage("");
-    const { data, error } = await supabase.functions.invoke("test-rsvp-email", { body: {} });
+    const { data, error } = await supabase.functions.invoke("test-rsvp-flow", { body: {} });
     if (error || !data?.ok) {
       setEmailTestState("error");
       setEmailTestMessage(data?.error || error?.message || "Não foi possível enviar o e-mail de teste.");
       return;
     }
     setEmailTestState("sent");
-    setEmailTestMessage("Solicitação aceita pelo Resend. Verifique as caixas de entrada dos dois destinatários.");
+    setEmailTestMessage(data.emailNotification?.sent
+      ? "Fluxo integrado concluído: confirmação fictícia registrada, e-mail aceito pelo Resend e registros temporários removidos. Confira as caixas de entrada."
+      : `Fluxo de confirmação executado e registros temporários removidos, mas o e-mail não foi enviado: ${data.emailNotification?.reason || "motivo não informado"}.`);
   };
   useEffect(() => {
     const timer = window.setInterval(() => setCountdown(getCountdown()), 1000);
@@ -71,8 +73,8 @@ function DashboardPage() {
       </div>
       <div className="future-card rounded-[24px] p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div><p className="text-sm font-semibold text-foreground">Teste de notificação por e-mail</p><p className="mt-1 text-xs text-muted-foreground">Envia uma mensagem fictícia aos administradores, sem alterar confirmações ou convidados.</p></div>
-          <button type="button" onClick={sendEmailTest} disabled={emailTestState === "sending"} className="rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition-opacity disabled:opacity-50">{emailTestState === "sending" ? "Enviando…" : "Enviar e-mail de teste"}</button>
+          <div><p className="text-sm font-semibold text-foreground">Validação integrada de confirmação e e-mail</p><p className="mt-1 text-xs text-muted-foreground">Executa o fluxo real de RSVP com convidados temporários, envia a notificação e remove os registros de teste automaticamente.</p></div>
+          <button type="button" onClick={sendEmailTest} disabled={emailTestState === "sending"} className="rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition-opacity disabled:opacity-50">{emailTestState === "sending" ? "Executando…" : "Executar teste integrado"}</button>
         </div>
         {emailTestMessage ? <p role="status" className={`mt-3 text-xs ${emailTestState === "error" ? "text-destructive" : "text-primary"}`}>{emailTestMessage}</p> : null}
       </div>
