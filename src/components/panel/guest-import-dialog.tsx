@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { EXPECTED_GUESTS, EXPECTED_INVITATIONS, validateGuestImport, type ImportInvitation } from "@/lib/guest-import";
+import { validateGuestImport, type ImportInvitation } from "@/lib/guest-import";
 
 type Props = { onImported?: () => void };
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLocaleLowerCase("pt-BR");
