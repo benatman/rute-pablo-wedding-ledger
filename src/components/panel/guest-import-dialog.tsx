@@ -68,7 +68,7 @@ export function GuestImportDialog({ onImported }: Props) {
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const queryClient = useQueryClient();
-  const validation = useMemo(() => data ? validateGuestImport(data) : null, [data]);
+  const validation = useMemo(() => data ? validateGuestImport(data, { invitations: data.length, guests: data.reduce((sum, invitation) => sum + invitation.members.length, 0) }) : null, [data]);
 
   async function selectFile(file?: File) {
     setData(null); setError(""); setFileName("");
@@ -154,7 +154,7 @@ export function GuestImportDialog({ onImported }: Props) {
             </div>
             <div className="mt-5 rounded-md border border-border bg-muted/40 p-4 text-sm">
               <p><strong>Formato:</strong> uma pessoa por linha. Pessoas do mesmo convite devem repetir o mesmo número e grupo.</p>
-              <p className="mt-1">A importação exige {EXPECTED_INVITATIONS} convites e {EXPECTED_GUESTS} pessoas. Novas pessoas entram como pendentes; RSVP já registrado não é sobrescrito.</p>
+              <p className="mt-1">A quantidade de convites e pessoas pode variar. Novas pessoas entram como pendentes; RSVP já registrado não é sobrescrito.</p>
               <p className="mt-2"><a className="underline" href="data:text/csv;charset=utf-8,convite%2Cgrupo%2Cnome%2Cmesa%2Ccategoria%0A1%2C%22Exemplo%20de%20grupo%22%2C%22Nome%20do%20convidado%22%2C1%2CAdulto" download="modelo-convidados.csv">Baixar modelo CSV</a></p>
             </div>
             <input ref={input} className="mt-4 block w-full text-sm" type="file" accept=".csv,text/csv" onChange={(e) => void selectFile(e.target.files?.[0])} />
@@ -163,7 +163,7 @@ export function GuestImportDialog({ onImported }: Props) {
             {validation && (
               <div className="mt-4 rounded-md border border-border p-4">
                 <p className="font-medium">Prévia da validação</p>
-                <p className="mt-1 text-sm">{validation.invitations} de {EXPECTED_INVITATIONS} convites · {validation.guests} de {EXPECTED_GUESTS} pessoas</p>
+                <p className="mt-1 text-sm">{validation.invitations} convites · {validation.guests} pessoas</p>
                 <p className="mt-1 text-sm">{validation.ok ? "Contagem validada. Novos RSVP serão pendentes." : "A lista ainda não está pronta para importação."}</p>
                 {validation.errors.length > 0 && <ul className="mt-2 list-disc pl-5 text-sm text-destructive">{validation.errors.map((e) => <li key={e}>{e}</li>)}</ul>}
                 {validation.ok && <div className="mt-3 max-h-48 overflow-y-auto text-xs text-muted-foreground">{data?.map((inv) => <p key={inv.number}>Convite {inv.number}: {inv.group_name} — {inv.members.length} pessoa(s)</p>)}</div>}
