@@ -37,7 +37,6 @@ import {
   toCsv,
   toLocalInput,
 } from "@/lib/format";
-import { EXPECTED_GUESTS, EXPECTED_INVITATIONS } from "@/lib/guest-import";
 import { guestsQuery } from "@/lib/queries";
 
 type Search = { q?: string; status?: RsvpStatus; grupo?: string; mesa?: string; categoria?: string };
