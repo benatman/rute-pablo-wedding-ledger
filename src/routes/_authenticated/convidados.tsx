@@ -77,9 +77,8 @@ function GuestsPage() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const guests = useQuery(guestsQuery);
-  const [selected, setSelected] = useState<{ invitationId: string; guestId: string | null } | null>(
-    null,
-  );
+  const [selected, setSelected] = useState<{ invitationId: string; guestId: string | null } | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
 
   const setFilter = (key: keyof Search, value: string) =>
     void navigate({
@@ -156,7 +155,7 @@ function GuestsPage() {
         description="Uma linha por pessoa. O grupo e a mesa aparecem em todas as linhas para diferenciar homônimos de famílias diferentes."
         actions={
           <div className="flex flex-wrap gap-2">
-            <GuestImportDialog />
+            <Button onClick={() => setAddOpen(true)}>Adicionar convidado</Button>\n            <GuestImportDialog />
             <Button variant="outline" onClick={exportCsv} disabled={filtered.length === 0}>
               Exportar CSV
             </Button>
@@ -286,7 +285,7 @@ function GuestsPage() {
         </>
       )}
 
-      <Sheet open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
+      <Sheet open={addOpen} onOpenChange={setAddOpen}>\n        <SheetContent className="w-full overflow-y-auto sm:max-w-xl">\n          <GuestAddForm guests={all} onDone={() => setAddOpen(false)} />\n        </SheetContent>\n      </Sheet>\n\n      <Sheet open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
         <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
           {selected ? (
             <InvitationDetail
@@ -301,7 +300,67 @@ function GuestsPage() {
   );
 }
 
-function useInvalidateGuests() {
+
+function GuestAddForm({ guests, onDone }: { guests: GuestWithInvitation[]; onDone: () => void }) {
+  const invalidate = useInvalidateGuests();
+  const [fullName, setFullName] = useState("");
+  const [invitationId, setInvitationId] = useState("");
+  const [createGroup, setCreateGroup] = useState(false);
+  const [groupName, setGroupName] = useState("");
+  const [table, setTable] = useState("");
+  const [category, setCategory] = useState("");
+  const [busy, setBusy] = useState(false);
+  const invitations = [...new Map(guests.map((g) => [g.invitation_id, g.invitation])).values()]
+    .sort((a,b) => a.number-b.number);
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    const name = fullName.trim();
+    if (!name) { toast.error("Informe o nome completo."); return; }
+    if (!createGroup && !invitationId) { toast.error("Selecione um grupo ou crie um novo."); return; }
+    if (createGroup && !groupName.trim()) { toast.error("Informe o nome do novo grupo."); return; }
+    setBusy(true);
+    try {
+      let targetId = invitationId;
+      if (createGroup) {
+        const { data: current, error: readError } = await supabase.from("invitations").select("number").order("number", { ascending: false }).limit(1).maybeSingle();
+        if (readError) throw readError;
+        const { data: created, error } = await supabase.from("invitations").insert({
+          number: (current?.number ?? 0) + 1,
+          group_name: groupName.trim(),
+          table_label: emptyToNull(table),
+          category: emptyToNull(category),
+        }).select("id").single();
+        if (error) throw error;
+        targetId = created.id;
+      }
+      const { data: existing, error: positionError } = await supabase.from("guests").select("position").eq("invitation_id", targetId).order("position", { ascending: false }).limit(1).maybeSingle();
+      if (positionError) throw positionError;
+      const { error } = await supabase.from("guests").insert({
+        invitation_id: targetId,
+        full_name: name,
+        position: (existing?.position ?? 0) + 1,
+        table_label: createGroup ? null : emptyToNull(table),
+        category: createGroup ? null : emptyToNull(category),
+        rsvp_status: "pending",
+      });
+      if (error) throw error;
+      await invalidate();
+      toast.success("Convidado adicionado como pendente.");
+      onDone();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Não foi possível adicionar o convidado.");
+    } finally { setBusy(false); }
+  }
+  return <form onSubmit={submit} className="grid gap-4 px-4 pb-8">
+    <SheetHeader className="px-0"><SheetTitle className="font-serif text-3xl">Adicionar convidado</SheetTitle><SheetDescription>Inclua uma pessoa em um grupo existente ou crie um novo convite. O RSVP começa como pendente.</SheetDescription></SheetHeader>
+    <Field label="Nome completo" htmlFor="new-guest-name"><Input id="new-guest-name" value={fullName} maxLength={200} onChange={e=>setFullName(e.target.value)} required /></Field>
+    <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={createGroup} onChange={e=>setCreateGroup(e.target.checked)} /> Criar um novo grupo / convite</label>
+    {createGroup ? <Field label="Nome do grupo" htmlFor="new-group-name"><Input id="new-group-name" value={groupName} maxLength={200} onChange={e=>setGroupName(e.target.value)} required /></Field> : <Field label="Grupo existente" htmlFor="new-guest-group"><NativeSelect id="new-guest-group" value={invitationId} onChange={e=>setInvitationId(e.target.value)}><option value="">Selecione um grupo</option>{invitations.map(i=><option key={i.id} value={i.id}>{i.number}. {i.group_name}</option>)}</NativeSelect></Field>}
+    <div className="grid gap-4 sm:grid-cols-2"><Field label="Mesa" htmlFor="new-guest-table"><Input id="new-guest-table" value={table} maxLength={60} onChange={e=>setTable(e.target.value)} /></Field><Field label="Setor / categoria" htmlFor="new-guest-category"><Input id="new-guest-category" value={category} maxLength={80} onChange={e=>setCategory(e.target.value)} /></Field></div>
+    <Button type="submit" disabled={busy}>{busy ? "Adicionando…" : "Adicionar convidado"}</Button>
+  </form>;
+}
+\nfunction useInvalidateGuests() {
   const queryClient = useQueryClient();
   return () =>
     Promise.all([
