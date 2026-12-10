@@ -359,7 +359,8 @@ function GuestAddForm({ guests, onDone }: { guests: GuestWithInvitation[]; onDon
     <Button type="submit" disabled={busy}>{busy ? "Adicionando…" : "Adicionar convidado"}</Button>
   </form>;
 }
-\nfunction useInvalidateGuests() {
+
+function useInvalidateGuests() {
   const queryClient = useQueryClient();
   return () =>
     Promise.all([
