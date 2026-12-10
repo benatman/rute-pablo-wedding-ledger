@@ -7,7 +7,6 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 import { ErrorBlock, LoadingBlock } from "@/components/panel/ui";
 import { formatCents, formatPercent } from "@/lib/format";
 import { dashboardStatsQuery } from "@/lib/queries";
-import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({ meta: [{ title: "Visão geral — Painel dos Noivos" }] }),
@@ -45,25 +44,6 @@ function Panel({title,subtitle,children,action}:{title:string;subtitle:string;ch
 function DashboardPage() {
   const stats = useQuery(dashboardStatsQuery);
   const [countdown, setCountdown] = useState(getCountdown);
-  const [emailTestState, setEmailTestState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [emailTestMessage, setEmailTestMessage] = useState("");
-  const sendEmailTest = async () => {
-    setEmailTestState("sending");
-    setEmailTestMessage("");
-    const { data, error } = await supabase.functions.invoke("test-rsvp-flow", { body: {} });
-    if (error || !data?.ok) {
-      setEmailTestState("error");
-      setEmailTestMessage(data?.error || error?.message || "Não foi possível enviar o e-mail de teste.");
-      return;
-    }
-    if (data.emailNotification?.sent) {
-      setEmailTestState("sent");
-      setEmailTestMessage("Fluxo integrado concluído: confirmação fictícia registrada, e-mail aceito pelo Resend e registros temporários removidos. Confira as caixas de entrada.");
-    } else {
-      setEmailTestState("error");
-      setEmailTestMessage(`Os registros temporários foram removidos, mas a notificação não foi enviada: ${data.emailNotification?.reason || "motivo não informado"}.`);
-    }
-  };
   useEffect(() => {
     const timer = window.setInterval(() => setCountdown(getCountdown()), 1000);
     return () => window.clearInterval(timer);
@@ -73,13 +53,6 @@ function DashboardPage() {
       <div className="animate-page-in space-y-4">
         <h1 className="max-w-5xl font-serif text-4xl leading-[1.08] tracking-tight text-foreground sm:text-5xl xl:text-[58px]">Cada detalhe, <span className="italic text-primary">em perfeita</span> harmonia.</h1>
         <p className="max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">A central de comando de Rute & Pablo. Acompanhe confirmações, convidados e a evolução dos preparativos em um só lugar.</p>
-      </div>
-      <div className="future-card rounded-[24px] p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div><p className="text-sm font-semibold text-foreground">Validação integrada de confirmação e e-mail</p><p className="mt-1 text-xs text-muted-foreground">Executa o fluxo real de RSVP com convidados temporários, envia a notificação e remove os registros de teste automaticamente.</p></div>
-          <button type="button" onClick={sendEmailTest} disabled={emailTestState === "sending"} className="rounded-xl bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition-opacity disabled:opacity-50">{emailTestState === "sending" ? "Executando…" : "Executar teste integrado"}</button>
-        </div>
-        {emailTestMessage ? <p role="status" className={`mt-3 text-xs ${emailTestState === "error" ? "text-destructive" : "text-primary"}`}>{emailTestMessage}</p> : null}
       </div>
       <div className="future-card future-grid shimmer-line animate-rise relative w-full rounded-[28px] px-6 py-8 text-center sm:px-10" style={{animationDelay:"120ms"}}>
         <div className="relative z-10 flex items-center justify-center gap-2"><CalendarDays size={17} className="text-primary"/><span className="text-[10px] font-bold tracking-[.22em] text-gold-foreground">CONTAGEM REGRESSIVA</span></div>
