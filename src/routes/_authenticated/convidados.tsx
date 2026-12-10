@@ -315,6 +315,7 @@ function GuestAddForm({ guests, onDone }: { guests: GuestWithInvitation[]; onDon
   const [groupName, setGroupName] = useState("");
   const [table, setTable] = useState("");
   const [category, setCategory] = useState("");
+  const [phone, setPhone] = useState("");
   const [busy, setBusy] = useState(false);
   const invitations = [...new Map(guests.map((g) => [g.invitation_id, g.invitation])).values()]
     .sort((a,b) => a.number-b.number);
@@ -347,6 +348,7 @@ function GuestAddForm({ guests, onDone }: { guests: GuestWithInvitation[]; onDon
         position: (existing?.position ?? 0) + 1,
         table_label: createGroup ? null : emptyToNull(table),
         category: createGroup ? null : emptyToNull(category),
+        rsvp_phone: emptyToNull(phone),
         rsvp_status: "pending",
       });
       if (error) throw error;
@@ -363,6 +365,7 @@ function GuestAddForm({ guests, onDone }: { guests: GuestWithInvitation[]; onDon
     <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={createGroup} onChange={e=>setCreateGroup(e.target.checked)} /> Criar um novo grupo / convite</label>
     {createGroup ? <Field label="Nome do grupo" htmlFor="new-group-name"><Input id="new-group-name" value={groupName} maxLength={200} onChange={e=>setGroupName(e.target.value)} required /></Field> : <Field label="Grupo existente" htmlFor="new-guest-group"><NativeSelect id="new-guest-group" value={invitationId} onChange={e=>setInvitationId(e.target.value)}><option value="">Selecione um grupo</option>{invitations.map(i=><option key={i.id} value={i.id}>{i.number}. {i.group_name}</option>)}</NativeSelect></Field>}
     <div className="grid gap-4 sm:grid-cols-2"><Field label="Mesa" htmlFor="new-guest-table"><Input id="new-guest-table" value={table} maxLength={60} onChange={e=>setTable(e.target.value)} /></Field><Field label="Setor / categoria" htmlFor="new-guest-category"><Input id="new-guest-category" value={category} maxLength={80} onChange={e=>setCategory(e.target.value)} /></Field></div>
+    <Field label="Telefone para contato" htmlFor="new-guest-phone" hint="Opcional. Inclua DDD; este número ficará associado ao convidado."><Input id="new-guest-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(11) 99999-9999" value={phone} maxLength={40} onChange={e=>setPhone(e.target.value)} /></Field>
     <Button type="submit" disabled={busy}>{busy ? "Adicionando…" : "Adicionar convidado"}</Button>
   </form>;
 }
