@@ -154,7 +154,8 @@ function GuestsPage() {
         description="Uma linha por pessoa. O grupo e a mesa aparecem em todas as linhas para diferenciar homônimos de famílias diferentes."
         actions={
           <div className="flex flex-wrap gap-2">
-            <Button onClick={() => setAddOpen(true)}>Adicionar convidado</Button>\n            <GuestImportDialog />
+            <Button onClick={() => setAddOpen(true)}>Adicionar convidado</Button>
+            <GuestImportDialog />
             <Button variant="outline" onClick={exportCsv} disabled={filtered.length === 0}>
               Exportar CSV
             </Button>
@@ -284,7 +285,13 @@ function GuestsPage() {
         </>
       )}
 
-      <Sheet open={addOpen} onOpenChange={setAddOpen}>\n        <SheetContent className="w-full overflow-y-auto sm:max-w-xl">\n          <GuestAddForm guests={all} onDone={() => setAddOpen(false)} />\n        </SheetContent>\n      </Sheet>\n\n      <Sheet open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
+      <Sheet open={addOpen} onOpenChange={setAddOpen}>
+        <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
+          <GuestAddForm guests={all} onDone={() => setAddOpen(false)} />
+        </SheetContent>
+      </Sheet>
+
+      <Sheet open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
         <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
           {selected ? (
             <InvitationDetail
