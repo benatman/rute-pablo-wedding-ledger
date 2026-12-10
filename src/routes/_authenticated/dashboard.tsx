@@ -56,10 +56,13 @@ function DashboardPage() {
       setEmailTestMessage(data?.error || error?.message || "Não foi possível enviar o e-mail de teste.");
       return;
     }
-    setEmailTestState("sent");
-    setEmailTestMessage(data.emailNotification?.sent
-      ? "Fluxo integrado concluído: confirmação fictícia registrada, e-mail aceito pelo Resend e registros temporários removidos. Confira as caixas de entrada."
-      : `Fluxo de confirmação executado e registros temporários removidos, mas o e-mail não foi enviado: ${data.emailNotification?.reason || "motivo não informado"}.`);
+    if (data.emailNotification?.sent) {
+      setEmailTestState("sent");
+      setEmailTestMessage("Fluxo integrado concluído: confirmação fictícia registrada, e-mail aceito pelo Resend e registros temporários removidos. Confira as caixas de entrada.");
+    } else {
+      setEmailTestState("error");
+      setEmailTestMessage(`Os registros temporários foram removidos, mas a notificação não foi enviada: ${data.emailNotification?.reason || "motivo não informado"}.`);
+    }
   };
   useEffect(() => {
     const timer = window.setInterval(() => setCountdown(getCountdown()), 1000);
